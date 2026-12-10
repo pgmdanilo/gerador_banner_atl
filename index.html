@@ -1,32 +1,32 @@
 <!DOCTYPE html>
-<html lang="pt-BR" class="dark">
+<html lang="pt-BR">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Gerador de Banners de Reconhecimento | Atlântica Natural</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>Gerador de Banners | Atlântica Natural</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@600;700;800;900&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;800&family=Great+Vibes&family=Inter:wght@400;500;600;700;800&family=Montserrat:wght@600;700;800;900&display=swap" rel="stylesheet" />
   <script>
     tailwind.config = {
-      darkMode: 'class',
       theme: {
         extend: {
           fontFamily: {
-            sans: ['"Inter"', 'sans-serif'],
-            display: ['"Montserrat"', 'sans-serif'],
+            sans: ['-apple-system', 'BlinkMacSystemFont', '"SF Pro Text"', '"Inter"', 'sans-serif'],
+            display: ['-apple-system', 'BlinkMacSystemFont', '"SF Pro Display"', '"Montserrat"', 'sans-serif'],
+            serif: ['"Cinzel"', 'serif'],
+            script: ['"Great Vibes"', 'cursive']
           },
           colors: {
-            obsidian: '#090b10',
-            surface: '#11151e',
-            surfaceAlt: '#171c28',
-            gold: {
-              300: '#f5dc84',
-              400: '#e6c252',
-              500: '#d4af37',
-              600: '#b38e22',
-            }
+            iosBg: '#F2F2F7',
+            iosText: '#1C1C1E',
+            iosSub: '#6E6E73',
+            iosSep: '#E5E5EA',
+            iosBlue: '#007AFF',
+            iosBlueHover: '#0062CC',
+            iosGreen: '#34C759',
+            iosOrange: '#FF9500'
           }
         }
       }
@@ -34,27 +34,44 @@
   </script>
   <style>
     body {
-      background-color: #090b10;
-      color: #f8fafc;
-      font-family: 'Inter', sans-serif;
+      background-color: #F2F2F7;
+      background-image:
+        radial-gradient(at 15% 10%, rgba(255, 255, 255, 0.95) 0px, transparent 55%),
+        radial-gradient(at 85% 15%, rgba(0, 122, 255, 0.08) 0px, transparent 50%),
+        radial-gradient(at 50% 90%, rgba(52, 199, 89, 0.06) 0px, transparent 55%);
+      color: #1C1C1E;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", sans-serif;
       overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
     }
 
-    ::-webkit-scrollbar {
-      width: 6px;
-      height: 6px;
-    }
-    ::-webkit-scrollbar-track {
-      background: #090b10;
-    }
-    ::-webkit-scrollbar-thumb {
-      background: #273043;
-      border-radius: 999px;
-    }
-    ::-webkit-scrollbar-thumb:hover {
-      background: #d4af37;
+    .ios-glass {
+      background: rgba(255, 255, 255, 0.82);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 255, 255, 0.92);
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.04);
     }
 
+    .ios-header-glass {
+      background: rgba(249, 249, 251, 0.85);
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
+      border-bottom: 1px solid rgba(60, 60, 67, 0.12);
+    }
+
+    /* Custom iOS Select Dropdown */
+    select.ios-select {
+      -webkit-appearance: none;
+      -moz-appearance: none;
+      appearance: none;
+      background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23007AFF' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
+      background-repeat: no-repeat;
+      background-position: right 1rem center;
+      background-size: 1.15em;
+    }
+
+    /* Custom iOS Range Sliders */
     input[type="range"] {
       -webkit-appearance: none;
       appearance: none;
@@ -64,305 +81,335 @@
     input[type="range"]::-webkit-slider-runnable-track {
       height: 6px;
       border-radius: 999px;
-      background: #1d2433;
+      background: #E5E5EA;
     }
     input[type="range"]::-webkit-slider-thumb {
       -webkit-appearance: none;
       appearance: none;
-      margin-top: -5px;
-      background-color: #d4af37;
-      height: 16px;
-      width: 16px;
+      margin-top: -8px;
+      background-color: #FFFFFF;
+      height: 22px;
+      width: 22px;
       border-radius: 50%;
-      border: 2px solid #090b10;
-      box-shadow: 0 0 8px rgba(212, 175, 55, 0.55);
+      border: 0.5px solid rgba(0, 0, 0, 0.08);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.22);
       transition: transform 0.15s ease;
     }
     input[type="range"]::-webkit-slider-thumb:hover {
-      transform: scale(1.15);
+      transform: scale(1.08);
     }
 
-    .gold-shadow {
-      box-shadow: 0 0 28px rgba(212, 175, 55, 0.12);
+    /* Clean Ice Canvas Stage */
+    .canvas-ice-stage {
+      background: linear-gradient(145deg, rgba(242, 242, 247, 0.85), rgba(232, 235, 242, 0.95));
+      border: 1px solid rgba(60, 60, 67, 0.08);
     }
 
-    .canvas-stage-bg {
-      background-image:
-        radial-gradient(circle at 50% 50%, rgba(212, 175, 55, 0.08) 0%, transparent 72%),
-        linear-gradient(45deg, #0c0f16 25%, transparent 25%),
-        linear-gradient(-45deg, #0c0f16 25%, transparent 25%),
-        linear-gradient(45deg, transparent 75%, #0c0f16 75%),
-        linear-gradient(-45deg, transparent 75%, #0c0f16 75%);
-      background-size: 100% 100%, 24px 24px, 24px 24px, 24px 24px, 24px 24px;
-      background-position: 0 0, 0 0, 0 12px, 12px -12px, -12px 0;
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(60, 60, 67, 0.22);
+      border-radius: 999px;
     }
   </style>
 </head>
-<body class="min-h-screen flex flex-col selection:bg-gold-500 selection:text-obsidian relative">
+<body class="min-h-screen flex flex-col selection:bg-iosBlue selection:text-white relative">
 
-  <!-- Full-Page Drag-and-Drop Overlay for Batch Art Upload -->
-  <div id="global-drop-overlay" class="fixed inset-0 z-50 bg-obsidian/90 backdrop-blur-md border-4 border-dashed border-gold-500 hidden flex-col items-center justify-center p-6 text-center pointer-events-none">
-    <div class="w-16 h-16 rounded-2xl bg-gold-500/20 border border-gold-400 text-gold-400 flex items-center justify-center mb-4 animate-bounce">
+  <!-- Full-Page Drag-and-Drop Overlay -->
+  <div id="global-drop-overlay" class="fixed inset-0 z-50 bg-white/85 backdrop-blur-xl border-4 border-dashed border-iosBlue hidden flex-col items-center justify-center p-6 text-center pointer-events-none">
+    <div class="w-16 h-16 rounded-2xl bg-iosBlue/10 text-iosBlue flex items-center justify-center mb-4 animate-bounce">
       <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12" />
       </svg>
     </div>
-    <h3 class="font-display font-extrabold text-xl sm:text-2xl text-white">Solte as Artes Oficiais (PNG) Aqui</h3>
-    <p class="text-sm text-slate-300 mt-1 max-w-md">
-      O sistema identifica automaticamente cada arquivo (Bronze, Prata, Ouro, Esmeralda, Diamante, Diamante Elite, Duplo Diamante, VIPs, etc.) e salva no navegador.
+    <h3 class="font-display font-bold text-xl sm:text-2xl text-iosText">Solte as Imagens Aqui</h3>
+    <p class="text-sm text-iosSub mt-1.5 max-w-md">
+      Reconhecimento automático da foto do consultor ou das artes base (.jpg / .png).
     </p>
   </div>
 
   <!-- Toast Container -->
-  <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+  <div id="toast-container" class="fixed bottom-5 left-4 right-4 sm:left-auto sm:right-6 z-50 flex flex-col gap-2 pointer-events-none"></div>
 
-  <!-- Top Header -->
-  <header class="border-b border-slate-800/80 bg-surface/95 backdrop-blur-md sticky top-0 z-30">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3.5 flex flex-wrap items-center justify-between gap-3">
+  <!-- iOS Top Navigation Bar -->
+  <header class="ios-header-glass sticky top-0 z-30">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3.5 flex items-center justify-between gap-3">
       <div class="flex items-center gap-3">
-        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-gold-400 to-gold-600 flex items-center justify-center shadow-lg shadow-gold-500/20 text-obsidian shrink-0">
-          <!-- Atlântica Natural Botanical Drop Emblem -->
+        <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-iosBlue to-sky-500 flex items-center justify-center shadow-sm text-white shrink-0">
           <svg class="w-6 h-6" viewBox="0 0 32 32" fill="currentColor">
             <path d="M16 4c-2.2 3.4-4.2 6.8-4.2 10.1 0 2.5 1.8 4.4 4.2 4.4s4.2-1.9 4.2-4.4C20.2 10.8 18.2 7.4 16 4zm-6.8 6.5c-2.4 1.3-4.6 3.1-5.4 5.4-.6 1.8.4 3.6 2.2 4.1 1.7.5 3.6-.4 4.3-2.1.8-2 .4-4.8-1.1-7.4zm13.6 0c-1.5 2.6-1.9 5.4-1.1 7.4.7 1.7 2.6 2.6 4.3 2.1 1.8-.5 2.8-2.3 2.2-4.1-.8-2.3-3-4.1-5.4-5.4zM10.5 20.5c-2.1.3-4.1 1.3-5 3.1-.7 1.4-.1 3.1 1.3 3.7 1.4.6 3.1 0 3.9-1.3.9-1.5 1-3.5-.2-5.5zm11 0c-1.2 2-1.1 4-.2 5.5.8 1.3 2.5 1.9 3.9 1.3 1.4-.6 2-2.3 1.3-3.7-.9-1.8-2.9-2.8-5-3.1z"/>
           </svg>
         </div>
         <div>
-          <div class="flex items-center gap-2">
-            <h1 class="font-display font-extrabold text-base sm:text-lg tracking-tight text-white">
-              ATLÂNTICA NATURAL
-            </h1>
-            <span class="hidden sm:inline-block text-[10px] font-bold uppercase tracking-widest px-2 py-0.5 rounded-full bg-gold-500/15 text-gold-400 border border-gold-500/30">
-              12 Modelos Oficiais
-            </span>
-          </div>
-          <p class="text-xs text-slate-400">Gerador de Banners de Reconhecimento e Graduações</p>
+          <h1 class="font-display font-bold text-base sm:text-lg tracking-tight text-iosText leading-tight">
+            Atlântica Natural
+          </h1>
+          <p class="text-xs text-iosSub">Gerador de Reconhecimentos</p>
         </div>
       </div>
 
-      <!-- Batch Art Manager Controls -->
-      <div class="flex items-center gap-2.5">
-        <span id="saved-arts-badge" class="text-xs font-semibold px-3 py-1.5 rounded-xl bg-obsidian text-slate-300 border border-slate-800">
-          0/12 artes salvas
+      <!-- Subtle Status Pill -->
+      <div class="flex items-center gap-2">
+        <span id="saved-arts-badge" class="text-xs font-medium px-3 py-1.5 rounded-full bg-white/90 text-iosSub border border-iosSep shadow-2xs">
+          13 modelos prontos
         </span>
-        <label for="batch-art-input" class="cursor-pointer inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-gradient-to-r from-gold-500/20 to-gold-600/10 hover:from-gold-500/30 hover:to-gold-600/20 text-gold-400 border border-gold-500/40 text-xs font-bold transition shadow-sm">
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12" />
-          </svg>
-          <span>Carregar Lote de Artes (PNG)</span>
-        </label>
-        <input id="batch-art-input" type="file" accept="image/png,image/jpeg,image/webp" multiple class="hidden" />
       </div>
     </div>
   </header>
 
-  <!-- Main Workspace -->
-  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6 grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+  <!-- Main Clean Workspace -->
+  <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-5 sm:py-7 grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
 
-    <!-- LEFT COLUMN: Controls -->
-    <section class="lg:col-span-5 flex flex-col gap-5">
+    <!-- LEFT COLUMN: Ordered Linear Form (1. Graduação -> 2. Nome -> 3. Foto) -->
+    <section class="lg:col-span-5 flex flex-col gap-4">
 
-      <!-- Step 1: Template Selection (12 Official Templates) -->
-      <div class="bg-surface border border-slate-800/90 rounded-2xl p-5 gold-shadow">
-        <div class="flex items-center justify-between mb-3">
-          <div class="flex items-center gap-2">
-            <span class="w-6 h-6 rounded-full bg-gold-500 text-obsidian font-display font-extrabold text-xs flex items-center justify-center">1</span>
-            <h2 class="font-display font-bold text-sm uppercase tracking-wider text-white">Modelo da Graduação</h2>
-          </div>
-          <span id="template-ratio-badge" class="text-[11px] font-semibold px-2.5 py-0.5 rounded-lg bg-obsidian text-slate-300 border border-slate-800">
-            4:5 • 1080×1350
-          </span>
-        </div>
+      <!-- Main iOS Grouped Form Card -->
+      <div class="ios-glass rounded-3xl p-5 sm:p-6 space-y-5">
 
-        <!-- 12 Template Grid -->
-        <div id="template-selector-grid" class="grid grid-cols-2 sm:grid-cols-3 gap-2 mb-4">
-          <!-- Dynamically populated -->
-        </div>
-
-        <!-- Selected Template Base Art Status & Single Upload -->
-        <div class="p-3 rounded-xl bg-obsidian/80 border border-slate-800 flex flex-wrap items-center justify-between gap-2">
-          <div class="flex items-center gap-2.5 min-w-0">
-            <span id="art-status-dot" class="w-2.5 h-2.5 rounded-full bg-amber-400 shrink-0"></span>
-            <div class="truncate">
-              <p id="art-status-title" class="text-xs font-semibold text-slate-200 truncate">Prévia Vetorial Ativa</p>
-              <p id="art-status-sub" class="text-[11px] text-slate-400 truncate">Carregue o PNG oficial deste modelo</p>
-            </div>
-          </div>
-          <div class="flex items-center gap-1.5">
-            <label for="single-art-input" class="cursor-pointer px-3 py-1.5 rounded-lg bg-gold-500/15 hover:bg-gold-500/25 text-gold-400 border border-gold-500/40 text-xs font-semibold transition">
-              Substituir Arte
+        <!-- STEP 1: Escolha a Graduação (Collapsed iOS Dropdown) -->
+        <div>
+          <div class="flex items-center justify-between mb-2">
+            <label for="template-select" class="flex items-center gap-2 text-sm font-semibold text-iosText">
+              <span class="w-6 h-6 rounded-full bg-iosBlue text-white text-xs font-bold flex items-center justify-center shrink-0">1</span>
+              <span>Escolha a Graduação</span>
             </label>
-            <input id="single-art-input" type="file" accept="image/png,image/jpeg,image/webp" class="hidden" />
-            <button id="remove-art-btn" type="button" title="Remover arte salva deste modelo" class="hidden p-1.5 rounded-lg bg-red-500/10 hover:bg-red-500/20 text-red-400 border border-red-500/30 transition">
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+            <span id="art-badge-pill" class="text-[11px] font-medium px-2.5 py-0.5 rounded-full bg-iosGreen/15 text-emerald-700">
+              Modelo HD
+            </span>
+          </div>
+
+          <div class="relative">
+            <select
+              id="template-select"
+              class="ios-select w-full px-4 py-3.5 pr-10 rounded-2xl bg-iosBg/90 hover:bg-iosBg focus:bg-white border border-iosSep focus:border-iosBlue focus:ring-4 focus:ring-iosBlue/15 text-iosText font-semibold text-[17px] outline-none transition cursor-pointer"
+            >
+              <optgroup label="Boas-vindas">
+                <option value="seja-bem-vindo">Seja Bem-vindo(a)</option>
+              </optgroup>
+              <optgroup label="Graduações Oficiais">
+                <option value="bronze" selected>Bronze</option>
+                <option value="prata">Prata</option>
+                <option value="ouro">Ouro</option>
+                <option value="esmeralda">Esmeralda</option>
+                <option value="diamante">Diamante</option>
+                <option value="diamante-elite">Diamante Elite</option>
+                <option value="duplo-diamante">Duplo Diamante</option>
+                <option value="triplo-diamante">Triplo Diamante</option>
+              </optgroup>
+              <optgroup label="Super Club VIP">
+                <option value="vip-200">VIP 200</option>
+                <option value="vip-400">VIP 400</option>
+                <option value="vp-500">VP 500</option>
+              </optgroup>
+              <optgroup label="Hub de Serviços">
+                <option value="atl-service">Licenciado ATL Service</option>
+              </optgroup>
+            </select>
+          </div>
+        </div>
+
+        <hr class="border-iosSep/80" />
+
+        <!-- STEP 2: Nome do Consultor -->
+        <div>
+          <div class="flex items-center justify-between mb-2">
+            <label for="consultant-name-input" class="flex items-center gap-2 text-sm font-semibold text-iosText">
+              <span class="w-6 h-6 rounded-full bg-iosBlue text-white text-xs font-bold flex items-center justify-center shrink-0">2</span>
+              <span>Nome do Consultor</span>
+            </label>
+            <label class="inline-flex items-center gap-1.5 cursor-pointer select-none">
+              <input id="uppercase-toggle" type="checkbox" checked class="w-4 h-4 rounded border-iosSep text-iosBlue focus:ring-iosBlue" />
+              <span class="text-xs font-medium text-iosSub">Caixa Alta</span>
+            </label>
+          </div>
+
+          <div class="relative">
+            <input
+              id="consultant-name-input"
+              type="text"
+              placeholder="Digite o nome completo..."
+              maxlength="46"
+              class="w-full px-4 py-3.5 pr-11 rounded-2xl bg-iosBg/90 focus:bg-white border border-iosSep focus:border-iosBlue focus:ring-4 focus:ring-iosBlue/15 text-iosText font-semibold text-[17px] placeholder:text-iosSub/60 outline-none transition"
+            />
+            <button
+              id="clear-name-btn"
+              type="button"
+              title="Limpar nome"
+              class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-iosSub hover:text-iosText p-1.5 rounded-full hover:bg-black/5 transition"
+            >
+              <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+                <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM8.707 7.293a1 1 0 00-1.414 1.414L8.586 10l-1.293 1.293a1 1 0 101.414 1.414L10 11.414l1.293 1.293a1 1 0 001.414-1.414L11.414 10l1.293-1.293a1 1 0 00-1.414-1.414L10 8.586 8.707 7.293z" clip-rule="evenodd" />
               </svg>
             </button>
           </div>
         </div>
-      </div>
 
-      <!-- Step 2: Consultant Name -->
-      <div class="bg-surface border border-slate-800/90 rounded-2xl p-5">
-        <div class="flex items-center justify-between mb-3">
-          <div class="flex items-center gap-2">
-            <span class="w-6 h-6 rounded-full bg-gold-500 text-obsidian font-display font-extrabold text-xs flex items-center justify-center">2</span>
-            <h2 class="font-display font-bold text-sm uppercase tracking-wider text-white">Nome do Consultor(a)</h2>
+        <hr class="border-iosSep/80" />
+
+        <!-- STEP 3: Foto do Consultor -->
+        <div>
+          <div class="flex items-center justify-between mb-2">
+            <span class="flex items-center gap-2 text-sm font-semibold text-iosText">
+              <span class="w-6 h-6 rounded-full bg-iosBlue text-white text-xs font-bold flex items-center justify-center shrink-0">3</span>
+              <span>Foto do Consultor</span>
+            </span>
+            <button id="reset-photo-transform-btn" type="button" class="hidden text-xs font-semibold text-iosBlue hover:text-iosBlueHover transition">
+              Centralizar
+            </button>
           </div>
-          <label class="inline-flex items-center gap-1.5 cursor-pointer select-none">
-            <input id="uppercase-toggle" type="checkbox" checked class="rounded border-slate-700 bg-obsidian text-gold-500 focus:ring-gold-500" />
-            <span class="text-xs text-slate-300 font-medium">Caixa Alta (MAIÚSCULAS)</span>
-          </label>
-        </div>
 
-        <div class="relative">
-          <input
-            id="consultant-name-input"
-            type="text"
-            placeholder="Ex: MARIANA OLIVEIRA"
-            maxlength="44"
-            class="w-full px-4 py-3 rounded-xl bg-obsidian border border-slate-700/90 focus:border-gold-500 focus:ring-2 focus:ring-gold-500/20 text-white font-display font-bold text-sm placeholder:text-slate-500 outline-none transition"
-          />
-          <button
-            id="clear-name-btn"
-            type="button"
-            title="Limpar nome"
-            class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-white p-1"
-          >
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
-            </svg>
-          </button>
-        </div>
-        <p class="mt-2 text-[11px] text-slate-400">
-          Amostragem inteligente da cor interna da caixa para cobrir "SEU NOME" sem tocar nas bordas.
-        </p>
-      </div>
-
-      <!-- Step 3: Consultant Photo -->
-      <div class="bg-surface border border-slate-800/90 rounded-2xl p-5">
-        <div class="flex items-center justify-between mb-3">
-          <div class="flex items-center gap-2">
-            <span class="w-6 h-6 rounded-full bg-gold-500 text-obsidian font-display font-extrabold text-xs flex items-center justify-center">3</span>
-            <h2 class="font-display font-bold text-sm uppercase tracking-wider text-white">Foto do Consultor(a)</h2>
-          </div>
-          <button id="reset-photo-transform-btn" type="button" class="text-xs text-gold-400 hover:text-gold-300 font-semibold transition">
-            Centralizar Foto
-          </button>
-        </div>
-
-        <!-- Upload Dropzone -->
-        <div
-          id="photo-dropzone"
-          class="border-2 border-dashed border-slate-700 hover:border-gold-500/70 rounded-xl p-4 text-center cursor-pointer bg-obsidian/60 hover:bg-obsidian transition group"
-        >
           <input id="consultant-photo-input" type="file" accept="image/*" class="hidden" />
-          <div class="flex flex-col items-center gap-1.5">
-            <div class="w-10 h-10 rounded-full bg-slate-800 group-hover:bg-gold-500/20 text-slate-300 group-hover:text-gold-400 flex items-center justify-center transition">
-              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
+
+          <!-- Clean iOS Upload Trigger -->
+          <div
+            id="photo-dropzone"
+            class="rounded-2xl bg-iosBg/90 hover:bg-iosBg border border-dashed border-iosBlue/40 hover:border-iosBlue p-4 transition cursor-pointer flex items-center gap-3.5 group"
+          >
+            <div class="w-12 h-12 rounded-2xl bg-iosBlue/10 group-hover:bg-iosBlue/15 text-iosBlue flex items-center justify-center shrink-0 transition">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z" />
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z" />
               </svg>
             </div>
-            <p class="text-xs font-semibold text-slate-200">
-              Clique para selecionar ou arraste a foto aqui
-            </p>
-            <p class="text-[11px] text-slate-400">
-              Arraste direto no banner ao lado ou use o scroll para dar zoom (0.5x a 3.0x)
-            </p>
+            <div class="min-w-0 flex-1">
+              <p id="photo-upload-title" class="text-[16px] font-semibold text-iosBlue truncate">
+                Escolher Foto da Galeria
+              </p>
+              <p id="photo-upload-sub" class="text-xs text-iosSub truncate">
+                Toque para selecionar ou tire uma foto na hora
+              </p>
+            </div>
+            <svg class="w-5 h-5 text-iosSub/60 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+            </svg>
+          </div>
+
+          <!-- Photo Framing Sliders (Appears smoothly once photo is uploaded) -->
+          <div id="photo-controls-panel" class="hidden mt-4 pt-4 border-t border-iosSep/80 space-y-3.5">
+            <div>
+              <div class="flex justify-between text-xs mb-1.5">
+                <span class="text-iosText font-medium">Zoom da Foto</span>
+                <span id="zoom-value-label" class="text-iosBlue font-semibold">100%</span>
+              </div>
+              <input id="photo-zoom-slider" type="range" min="50" max="300" value="100" class="w-full" />
+            </div>
+
+            <div class="grid grid-cols-2 gap-3">
+              <div>
+                <div class="flex justify-between text-xs mb-1.5">
+                  <span class="text-iosSub font-medium">Horizontal</span>
+                  <span id="pan-x-label" class="text-iosText font-mono text-[11px]">0</span>
+                </div>
+                <input id="photo-pan-x-slider" type="range" min="-400" max="400" value="0" class="w-full" />
+              </div>
+              <div>
+                <div class="flex justify-between text-xs mb-1.5">
+                  <span class="text-iosSub font-medium">Vertical</span>
+                  <span id="pan-y-label" class="text-iosText font-mono text-[11px]">0</span>
+                </div>
+                <input id="photo-pan-y-slider" type="range" min="-400" max="400" value="0" class="w-full" />
+              </div>
+            </div>
+
+            <div class="flex items-center justify-between pt-1">
+              <label class="inline-flex items-center gap-2 cursor-pointer select-none">
+                <input id="inner-shadow-toggle" type="checkbox" checked class="w-4 h-4 rounded border-iosSep text-iosBlue focus:ring-iosBlue" />
+                <span class="text-xs text-iosSub">Sombra na borda</span>
+              </label>
+              <label class="inline-flex items-center gap-2 cursor-pointer select-none">
+                <input id="photo-boost-toggle" type="checkbox" checked class="w-4 h-4 rounded border-iosSep text-iosBlue focus:ring-iosBlue" />
+                <span class="text-xs text-iosSub">Realce automático</span>
+              </label>
+            </div>
           </div>
         </div>
 
-        <!-- Zoom & Pan Controls -->
-        <div class="mt-4 space-y-3">
-          <div>
-            <div class="flex justify-between text-xs mb-1">
-              <span class="text-slate-300 font-medium">Zoom da Foto</span>
-              <span id="zoom-value-label" class="text-gold-400 font-semibold">1.00x (100%)</span>
-            </div>
-            <input id="photo-zoom-slider" type="range" min="50" max="300" value="100" class="w-full" />
-          </div>
-
-          <div class="grid grid-cols-2 gap-3">
-            <div>
-              <div class="flex justify-between text-xs mb-1">
-                <span class="text-slate-400">Deslocamento X</span>
-                <span id="pan-x-label" class="text-slate-300 font-mono text-[11px]">0</span>
-              </div>
-              <input id="photo-pan-x-slider" type="range" min="-400" max="400" value="0" class="w-full" />
-            </div>
-            <div>
-              <div class="flex justify-between text-xs mb-1">
-                <span class="text-slate-400">Deslocamento Y</span>
-                <span id="pan-y-label" class="text-slate-300 font-mono text-[11px]">0</span>
-              </div>
-              <input id="photo-pan-y-slider" type="range" min="-400" max="400" value="0" class="w-full" />
-            </div>
-          </div>
-
-          <div class="pt-1 flex items-center justify-between">
-            <label class="inline-flex items-center gap-2 cursor-pointer select-none">
-              <input id="inner-shadow-toggle" type="checkbox" checked class="rounded border-slate-700 bg-obsidian text-gold-500 focus:ring-gold-500" />
-              <span class="text-xs text-slate-300">Sombra interna suave na moldura</span>
-            </label>
-          </div>
-        </div>
       </div>
 
-      <!-- Step 4: Collapsible Coordinate Fine-Tuning -->
-      <details class="bg-surface border border-slate-800/90 rounded-2xl overflow-hidden group">
-        <summary class="px-5 py-3.5 cursor-pointer flex items-center justify-between text-xs font-display font-bold uppercase tracking-wider text-slate-300 hover:text-white select-none">
+      <!-- Collapsed Advanced Settings & Base Artworks Manager -->
+      <details class="ios-glass rounded-2xl overflow-hidden group">
+        <summary class="px-5 py-3.5 cursor-pointer flex items-center justify-between text-xs font-semibold text-iosSub hover:text-iosText select-none">
           <span class="flex items-center gap-2">
-            <svg class="w-4 h-4 text-gold-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4" />
+            <svg class="w-4 h-4 text-iosBlue" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
             </svg>
-            Ajuste Fino de Coordenadas
+            Configurações Avançadas e Artes Base
           </span>
-          <svg class="w-4 h-4 text-slate-400 transition-transform group-open:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <svg class="w-4 h-4 text-iosSub transition-transform group-open:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
           </svg>
         </summary>
 
-        <div class="px-5 pb-5 pt-2 border-t border-slate-800/80 space-y-4">
-          <div class="flex items-center justify-between">
-            <p class="text-[11px] text-slate-400">Ajuste fino proporcional (0.000 a 1.000) para este modelo.</p>
-            <button id="reset-calibration-btn" type="button" class="text-[11px] text-gold-400 hover:underline font-semibold">
-              Restaurar Padrão
-            </button>
-          </div>
+        <div class="px-5 pb-5 pt-3 border-t border-iosSep/80 space-y-4">
+          <!-- Base Artwork Loader -->
+          <div class="p-3.5 rounded-2xl bg-iosBg/90 border border-iosSep space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <div class="min-w-0">
+                <p id="art-status-title" class="text-xs font-semibold text-iosText truncate">Modelo Vetorial HD Ativo</p>
+                <p id="art-status-sub" class="text-[11px] text-iosSub truncate">Carregue as artes oficiais .jpg/.png se desejar</p>
+              </div>
+              <button id="remove-art-btn" type="button" title="Remover arte salva" class="hidden p-1.5 rounded-lg bg-red-500/10 hover:bg-red-500/20 text-red-600 transition">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+                </svg>
+              </button>
+            </div>
 
-          <!-- Circle Coordinates -->
-          <div class="space-y-2 p-3 rounded-xl bg-obsidian/70 border border-slate-800">
-            <p class="text-[11px] font-bold uppercase tracking-wider text-gold-400">Círculo da Foto</p>
-            <div class="grid grid-cols-3 gap-2">
-              <div>
-                <label class="block text-[10px] text-slate-400 mb-1">Centro X (cx)</label>
-                <input id="cal-circle-x" type="number" step="0.002" min="0" max="1" class="w-full px-2 py-1.5 rounded-lg bg-surface border border-slate-700 text-xs text-white font-mono" />
-              </div>
-              <div>
-                <label class="block text-[10px] text-slate-400 mb-1">Centro Y (cy)</label>
-                <input id="cal-circle-y" type="number" step="0.002" min="0" max="1" class="w-full px-2 py-1.5 rounded-lg bg-surface border border-slate-700 text-xs text-white font-mono" />
-              </div>
-              <div>
-                <label class="block text-[10px] text-slate-400 mb-1">Raio (r)</label>
-                <input id="cal-circle-r" type="number" step="0.002" min="0.05" max="0.5" class="w-full px-2 py-1.5 rounded-lg bg-surface border border-slate-700 text-xs text-white font-mono" />
-              </div>
+            <div class="grid grid-cols-2 gap-2">
+              <label for="single-art-input" class="cursor-pointer py-2 px-3 rounded-xl bg-white hover:bg-slate-50 border border-iosSep text-iosBlue text-xs font-semibold text-center transition">
+                Trocar Arte Atual
+              </label>
+              <input id="single-art-input" type="file" accept="image/jpeg,image/jpg,image/png,image/webp" class="hidden" />
+
+              <label for="batch-art-input" class="cursor-pointer py-2 px-3 rounded-xl bg-iosBlue/10 hover:bg-iosBlue/15 text-iosBlue text-xs font-semibold text-center transition">
+                Carregar Lote (.jpg/.png)
+              </label>
+              <input id="batch-art-input" type="file" accept="image/jpeg,image/jpg,image/png,image/webp" multiple class="hidden" />
             </div>
           </div>
 
-          <!-- Name Box Coordinates -->
-          <div class="space-y-2 p-3 rounded-xl bg-obsidian/70 border border-slate-800">
-            <p class="text-[11px] font-bold uppercase tracking-wider text-gold-400">Caixa e Altura do Nome</p>
+          <!-- Fine-Tuning Calibration -->
+          <div class="space-y-2.5">
+            <div class="flex items-center justify-between">
+              <p class="text-xs font-semibold text-iosText">Calibragem de Posição</p>
+              <button id="reset-calibration-btn" type="button" class="text-xs text-iosBlue hover:underline font-medium">
+                Restaurar Padrão
+              </button>
+            </div>
+
             <div class="grid grid-cols-3 gap-2">
               <div>
-                <label class="block text-[10px] text-slate-400 mb-1">Caixa Y (y)</label>
-                <input id="cal-name-box-y" type="number" step="0.002" min="0" max="1" class="w-full px-2 py-1.5 rounded-lg bg-surface border border-slate-700 text-xs text-white font-mono" />
+                <label class="block text-[11px] text-iosSub mb-1">Círculo X</label>
+                <input id="cal-circle-x" type="number" step="0.002" min="0" max="1" class="w-full px-2.5 py-1.5 rounded-xl bg-iosBg border border-iosSep text-xs text-iosText font-mono" />
               </div>
               <div>
-                <label class="block text-[10px] text-slate-400 mb-1">Texto Y (textY)</label>
-                <input id="cal-name-text-y" type="number" step="0.002" min="0" max="1" class="w-full px-2 py-1.5 rounded-lg bg-surface border border-slate-700 text-xs text-white font-mono" />
+                <label class="block text-[11px] text-iosSub mb-1">Círculo Y</label>
+                <input id="cal-circle-y" type="number" step="0.002" min="0" max="1" class="w-full px-2.5 py-1.5 rounded-xl bg-iosBg border border-iosSep text-xs text-iosText font-mono" />
               </div>
               <div>
-                <label class="block text-[10px] text-slate-400 mb-1">Fonte Máx (px)</label>
-                <input id="cal-name-size" type="number" step="1" min="16" max="90" class="w-full px-2 py-1.5 rounded-lg bg-surface border border-slate-700 text-xs text-white font-mono" />
+                <label class="block text-[11px] text-iosSub mb-1">Raio</label>
+                <input id="cal-circle-r" type="number" step="0.002" min="0.05" max="0.5" class="w-full px-2.5 py-1.5 rounded-xl bg-iosBg border border-iosSep text-xs text-iosText font-mono" />
+              </div>
+            </div>
+
+            <div class="grid grid-cols-3 gap-2">
+              <div>
+                <label class="block text-[11px] text-iosSub mb-1">Caixa Y</label>
+                <input id="cal-name-box-y" type="number" step="0.002" min="0" max="1" class="w-full px-2.5 py-1.5 rounded-xl bg-iosBg border border-iosSep text-xs text-iosText font-mono" />
+              </div>
+              <div>
+                <label class="block text-[11px] text-iosSub mb-1">Texto Y</label>
+                <input id="cal-name-text-y" type="number" step="0.002" min="0" max="1" class="w-full px-2.5 py-1.5 rounded-xl bg-iosBg border border-iosSep text-xs text-iosText font-mono" />
+              </div>
+              <div>
+                <label class="block text-[11px] text-iosSub mb-1">Fonte</label>
+                <input id="cal-name-size" type="number" step="0.001" min="0.015" max="0.080" class="w-full px-2.5 py-1.5 rounded-xl bg-iosBg border border-iosSep text-xs text-iosText font-mono" />
               </div>
             </div>
           </div>
@@ -371,70 +418,67 @@
 
     </section>
 
-    <!-- RIGHT COLUMN: Live Canvas & Quick Export -->
+    <!-- RIGHT COLUMN: Live Preview & Export -->
     <section class="lg:col-span-7 flex flex-col gap-4 lg:sticky lg:top-20">
-      <div class="bg-surface border border-slate-800/90 rounded-2xl p-4 sm:p-5 gold-shadow flex flex-col items-center">
+      <div class="ios-glass rounded-3xl p-4 sm:p-6 flex flex-col items-center">
 
         <!-- Preview Header -->
-        <div class="w-full flex flex-wrap items-center justify-between gap-2 mb-3">
+        <div class="w-full flex items-center justify-between gap-2 mb-3">
           <div class="flex items-center gap-2">
-            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-            <span class="text-xs font-display font-bold uppercase tracking-wider text-slate-200">
-              Prévia em Tempo Real
-            </span>
-            <span id="preview-mode-pill" class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-amber-500/15 text-amber-300 border border-amber-500/30">
-              Prévia Vetorial
+            <span class="w-2 h-2 rounded-full bg-iosGreen"></span>
+            <span class="text-xs sm:text-sm font-semibold text-iosText">
+              Prévia do Banner
             </span>
           </div>
-          <span class="text-[11px] text-slate-400">
-            Arraste ou use o scroll sobre a foto
+          <span class="text-xs text-iosSub">
+            Arraste ou use pinça na foto
           </span>
         </div>
 
-        <!-- Canvas Stage -->
-        <div class="w-full canvas-stage-bg rounded-xl border border-slate-800 p-3 sm:p-5 flex items-center justify-center overflow-hidden">
-          <div class="relative shadow-2xl shadow-black/80 rounded-lg overflow-hidden max-h-[70vh] flex items-center justify-center">
+        <!-- Clean Ice Canvas Stage -->
+        <div class="w-full canvas-ice-stage rounded-2xl p-3 sm:p-5 flex items-center justify-center overflow-hidden">
+          <div class="relative shadow-xl shadow-black/15 rounded-xl overflow-hidden max-h-[68vh] flex items-center justify-center bg-black">
             <canvas
               id="banner-canvas"
-              class="max-h-[70vh] w-auto h-auto max-w-full block cursor-grab active:cursor-grabbing touch-none select-none"
+              class="max-h-[68vh] w-auto h-auto max-w-full block cursor-grab active:cursor-grabbing touch-none select-none"
             ></canvas>
           </div>
         </div>
 
-        <!-- Action Buttons -->
+        <!-- iOS Action Buttons -->
         <div class="w-full mt-4 grid grid-cols-1 sm:grid-cols-12 gap-2.5">
-          <button
-            id="copy-btn"
-            type="button"
-            class="sm:col-span-5 py-3 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-display font-extrabold text-xs uppercase tracking-wider shadow-lg shadow-emerald-600/20 flex items-center justify-center gap-2 transition active:scale-[0.99]"
-          >
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3" />
-            </svg>
-            <span>Copiar Imagem (WhatsApp)</span>
-          </button>
-
           <button
             id="download-btn"
             type="button"
-            class="sm:col-span-5 py-3 px-4 rounded-xl bg-gradient-to-r from-gold-500 via-gold-400 to-gold-500 hover:brightness-110 text-obsidian font-display font-extrabold text-xs uppercase tracking-wider shadow-lg shadow-gold-500/20 flex items-center justify-center gap-2 transition active:scale-[0.99]"
+            class="sm:col-span-6 py-3.5 px-4 rounded-2xl bg-iosBlue hover:bg-iosBlueHover text-white font-semibold text-[15px] shadow-sm flex items-center justify-center gap-2 transition active:scale-[0.99]"
           >
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
             </svg>
-            <span>Baixar Banner HD (PNG)</span>
+            <span>Baixar Banner HD</span>
+          </button>
+
+          <button
+            id="share-btn"
+            type="button"
+            class="sm:col-span-4 py-3.5 px-4 rounded-2xl bg-white hover:bg-slate-50 text-iosBlue border border-iosSep font-semibold text-[15px] shadow-2xs flex items-center justify-center gap-2 transition active:scale-[0.99]"
+          >
+            <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z" />
+            </svg>
+            <span>Compartilhar</span>
           </button>
 
           <button
             id="next-consultant-btn"
             type="button"
-            title="Limpar nome e foto para atender o próximo consultor"
-            class="sm:col-span-2 py-3 px-3 rounded-xl bg-obsidian hover:bg-slate-800 text-slate-300 hover:text-gold-400 border border-slate-800 font-semibold text-xs flex items-center justify-center gap-1.5 transition"
+            title="Limpar nome e foto para o próximo banner"
+            class="sm:col-span-2 py-3.5 px-3 rounded-2xl bg-iosBg hover:bg-iosSep/70 text-iosSub hover:text-iosText border border-iosSep font-semibold text-sm flex items-center justify-center gap-1 transition"
           >
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
             </svg>
-            <span>Próximo</span>
+            <span>Novo</span>
           </button>
         </div>
 
@@ -445,156 +489,232 @@
 
   <script>
     // =========================================================================
-    // 1. 12 OFFICIAL CALIBRATED TEMPLATES (EXACT GEOMETRIC PROPORTIONS)
+    // 1. ALL 13 OFFICIAL TEMPLATES (EXACT NORMALIZED GEOMETRY + SERVER FILENAMES)
     // =========================================================================
     const TEMPLATES = [
       {
         id: 'seja-bem-vindo',
+        category: 'especiais',
         name: 'Seja Bem-vindo(a)',
-        shortName: 'Bem-vindo(a)',
         fileTitle: 'Seja_Bem_Vindo',
-        ratioLabel: '4:5 • 1080×1350',
+        serverCandidates: ['seja bem vinda', 'seja bem vindo', 'Seja bem vinda', 'Seja bem vindo'],
         defaultWidth: 1080,
-        defaultHeight: 1350,
-        circle: { cx: 0.506, cy: 0.448, r: 0.232 },
-        nameBox: { x: 0.185, y: 0.842, w: 0.638, h: 0.072, textY: 0.878, fallbackBg: '#060502', maxFontSize: 46 },
-        theme: { primary: '#d4af37', secondary: '#141008', ring: '#f5dc84', subtitle: 'SEJA BEM-VINDO(A)!' }
+        defaultHeight: 1402,
+        circle: { cx: 0.500, cy: 0.443, r: 0.304 },
+        nameBox: { x: 0.210, y: 0.848, w: 0.580, h: 0.062, textY: 0.880, fontSize: 0.036, fallbackBg: '#060502' },
+        theme: {
+          bgTop: '#161105', bgMid: '#090703', bgBot: '#040301',
+          accent: '#f5d061', accentDeep: '#a87c19', ringLight: '#fff0b3', ringDark: '#9e7216',
+          arcText: 'BEM-VINDO(A)', subtitle: 'EMPREENDEDOR(A)', footer: 'PREPARE-SE PARA EMBARCAR EM UMA JORNADA DE SUCESSO!',
+          isWelcome: true
+        }
       },
       {
         id: 'bronze',
+        category: 'graduacoes',
         name: 'Bronze',
-        shortName: 'Bronze',
         fileTitle: 'Bronze',
-        ratioLabel: '4:5 • 1080×1350',
+        serverCandidates: ['Bronze', 'bronze'],
         defaultWidth: 1080,
-        defaultHeight: 1350,
-        circle: { cx: 0.493, cy: 0.371, r: 0.223 },
-        nameBox: { x: 0.160, y: 0.818, w: 0.680, h: 0.095, textY: 0.865, fallbackBg: '#060302', maxFontSize: 48 },
-        theme: { primary: '#cd7f32', secondary: '#451f0a', ring: '#e8a87c', subtitle: 'NOVA GRADUAÇÃO' }
+        defaultHeight: 1402,
+        circle: { cx: 0.498, cy: 0.371, r: 0.221 },
+        nameBox: { x: 0.180, y: 0.832, w: 0.640, h: 0.068, textY: 0.867, fontSize: 0.037, fallbackBg: '#060302' },
+        theme: {
+          bgTop: '#3c1b0c', bgMid: '#1f0d05', bgBot: '#090402',
+          accent: '#e59a6c', accentDeep: '#8c4420', ringLight: '#ffd2b5', ringDark: '#7a3918',
+          arcText: 'BRONZE', subtitle: 'NOVA GRADUAÇÃO', footer: 'O PRIMEIRO PASSO DE UMA JORNADA EXTRAORDINÁRIA!'
+        }
       },
       {
         id: 'prata',
+        category: 'graduacoes',
         name: 'Prata',
-        shortName: 'Prata',
-        ratioLabel: '4:5 • 1080×1350',
+        fileTitle: 'Prata',
+        serverCandidates: ['Prata', 'prata'],
         defaultWidth: 1080,
-        defaultHeight: 1350,
-        circle: { cx: 0.498, cy: 0.369, r: 0.207 },
-        nameBox: { x: 0.148, y: 0.815, w: 0.704, h: 0.095, textY: 0.862, fallbackBg: '#060606', maxFontSize: 48 },
-        theme: { primary: '#d1d5db', secondary: '#27272a', ring: '#f3f4f6', subtitle: 'NOVA GRADUAÇÃO' }
+        defaultHeight: 1402,
+        circle: { cx: 0.498, cy: 0.371, r: 0.221 },
+        nameBox: { x: 0.180, y: 0.832, w: 0.640, h: 0.068, textY: 0.867, fontSize: 0.037, fallbackBg: '#060607' },
+        theme: {
+          bgTop: '#2a2e35', bgMid: '#15181d', bgBot: '#07080a',
+          accent: '#e2e8f0', accentDeep: '#64748b', ringLight: '#ffffff', ringDark: '#475569',
+          arcText: 'PRATA', subtitle: 'NOVA GRADUAÇÃO', footer: 'O PRIMEIRO PASSO DE UMA JORNADA EXTRAORDINÁRIA!'
+        }
       },
       {
         id: 'ouro',
+        category: 'graduacoes',
         name: 'Ouro',
-        shortName: 'Ouro',
-        ratioLabel: '4:5 • 1080×1350',
+        fileTitle: 'Ouro',
+        serverCandidates: ['Ouro', 'ouro'],
         defaultWidth: 1080,
-        defaultHeight: 1350,
-        circle: { cx: 0.494, cy: 0.375, r: 0.211 },
-        nameBox: { x: 0.148, y: 0.828, w: 0.700, h: 0.095, textY: 0.875, fallbackBg: '#080500', maxFontSize: 48 },
-        theme: { primary: '#f59e0b', secondary: '#451a03', ring: '#fde047', subtitle: 'NOVA GRADUAÇÃO' }
+        defaultHeight: 1402,
+        circle: { cx: 0.498, cy: 0.371, r: 0.221 },
+        nameBox: { x: 0.180, y: 0.832, w: 0.640, h: 0.068, textY: 0.867, fontSize: 0.037, fallbackBg: '#080500' },
+        theme: {
+          bgTop: '#473004', bgMid: '#241702', bgBot: '#090600',
+          accent: '#fbbf24', accentDeep: '#b45309', ringLight: '#fef08a', ringDark: '#92400e',
+          arcText: 'OURO', subtitle: 'NOVA GRADUAÇÃO', footer: 'O PRIMEIRO PASSO DE UMA JORNADA EXTRAORDINÁRIA!'
+        }
       },
       {
         id: 'esmeralda',
+        category: 'graduacoes',
         name: 'Esmeralda',
-        shortName: 'Esmeralda',
-        ratioLabel: '4:5 • 1080×1350',
+        fileTitle: 'Esmeralda',
+        serverCandidates: ['Esmeralda', 'esmeralda'],
         defaultWidth: 1080,
-        defaultHeight: 1350,
-        circle: { cx: 0.498, cy: 0.373, r: 0.214 },
-        nameBox: { x: 0.148, y: 0.818, w: 0.708, h: 0.095, textY: 0.865, fallbackBg: '#020803', maxFontSize: 48 },
-        theme: { primary: '#22c55e', secondary: '#052e16', ring: '#fde047', subtitle: 'NOVA GRADUAÇÃO' }
+        defaultHeight: 1402,
+        circle: { cx: 0.498, cy: 0.371, r: 0.221 },
+        nameBox: { x: 0.180, y: 0.832, w: 0.640, h: 0.068, textY: 0.867, fontSize: 0.037, fallbackBg: '#020803' },
+        theme: {
+          bgTop: '#063b17', bgMid: '#031f0c', bgBot: '#010a04',
+          accent: '#22c55e', accentDeep: '#15803d', ringLight: '#fde047', ringDark: '#a16207',
+          arcText: 'ESMERALDA', subtitle: 'NOVA GRADUAÇÃO', footer: 'O PRIMEIRO PASSO DE UMA JORNADA EXTRAORDINÁRIA!'
+        }
       },
       {
         id: 'diamante',
+        category: 'graduacoes',
         name: 'Diamante',
-        shortName: 'Diamante',
         fileTitle: 'Diamante',
-        ratioLabel: '4:5 • 1080×1350',
+        serverCandidates: ['Diamente', 'Diamante', 'diamente', 'diamante'],
         defaultWidth: 1080,
-        defaultHeight: 1350,
-        circle: { cx: 0.498, cy: 0.388, r: 0.216 },
-        nameBox: { x: 0.098, y: 0.815, w: 0.808, h: 0.082, textY: 0.858, fallbackBg: '#03081a', maxFontSize: 50 },
-        theme: { primary: '#2563eb', secondary: '#061539', ring: '#facc15', subtitle: 'NOVA GRADUAÇÃO' }
+        defaultHeight: 1402,
+        circle: { cx: 0.498, cy: 0.388, r: 0.240 },
+        nameBox: { x: 0.125, y: 0.822, w: 0.750, h: 0.068, textY: 0.857, fontSize: 0.038, fallbackBg: '#03081a' },
+        theme: {
+          bgTop: '#082f85', bgMid: '#04184a', bgBot: '#02091f',
+          accent: '#facc15', accentDeep: '#ca8a04', ringLight: '#fef08a', ringDark: '#a16207',
+          arcText: 'DIAMANTE', subtitle: 'NOVA GRADUAÇÃO', footer: 'O PRIMEIRO PASSO DE UMA JORNADA EXTRAORDINÁRIA!',
+          hasDiamonds: true
+        }
       },
       {
         id: 'diamante-elite',
+        category: 'graduacoes',
         name: 'Diamante Elite',
-        shortName: 'Diamante Elite',
         fileTitle: 'Diamante_Elite',
-        ratioLabel: '4:5 • 1080×1350',
+        serverCandidates: ['Diamante elite', 'Diamante Elite', 'Diamante elite_2', 'diamante elite'],
         defaultWidth: 1080,
-        defaultHeight: 1350,
-        circle: { cx: 0.500, cy: 0.402, r: 0.215 },
-        nameBox: { x: 0.132, y: 0.852, w: 0.738, h: 0.074, textY: 0.889, fallbackBg: '#020614', maxFontSize: 48 },
-        theme: { primary: '#3b82f6', secondary: '#081433', ring: '#facc15', subtitle: 'NOVA GRADUAÇÃO' }
+        defaultHeight: 1402,
+        circle: { cx: 0.500, cy: 0.402, r: 0.242 },
+        nameBox: { x: 0.155, y: 0.856, w: 0.690, h: 0.064, textY: 0.889, fontSize: 0.037, fallbackBg: '#020614' },
+        theme: {
+          bgTop: '#0b2563', bgMid: '#051338', bgBot: '#020717',
+          accent: '#fbbf24', accentDeep: '#b45309', ringLight: '#fef08a', ringDark: '#854d0e',
+          arcText: 'DIAMANTE ELITE', subtitle: 'NOVA GRADUAÇÃO', footer: 'O PRIMEIRO PASSO DE UMA JORNADA EXTRAORDINÁRIA!',
+          hasDiamonds: true
+        }
       },
       {
         id: 'duplo-diamante',
+        category: 'graduacoes',
         name: 'Duplo Diamante',
-        shortName: 'Duplo Diamante',
         fileTitle: 'Duplo_Diamante',
-        ratioLabel: '4:5 • 1080×1350',
+        serverCandidates: ['Duplo diamente', 'Duplo diamante', 'Duplo Diamante', 'duplo diamente'],
         defaultWidth: 1080,
-        defaultHeight: 1350,
-        circle: { cx: 0.502, cy: 0.410, r: 0.218 },
-        nameBox: { x: 0.132, y: 0.852, w: 0.738, h: 0.074, textY: 0.889, fallbackBg: '#020614', maxFontSize: 48 },
-        theme: { primary: '#1d4ed8', secondary: '#050e29', ring: '#fde047', subtitle: 'NOVA GRADUAÇÃO' }
+        defaultHeight: 1402,
+        circle: { cx: 0.500, cy: 0.408, r: 0.242 },
+        nameBox: { x: 0.155, y: 0.856, w: 0.690, h: 0.064, textY: 0.889, fontSize: 0.037, fallbackBg: '#020614' },
+        theme: {
+          bgTop: '#0a225c', bgMid: '#051133', bgBot: '#020614',
+          accent: '#facc15', accentDeep: '#b45309', ringLight: '#fef08a', ringDark: '#854d0e',
+          arcText: 'DUPLO DIAMANTE', subtitle: 'NOVA GRADUAÇÃO', footer: 'O PRIMEIRO PASSO DE UMA JORNADA EXTRAORDINÁRIA!',
+          hasDiamonds: true
+        }
+      },
+      {
+        id: 'triplo-diamante',
+        category: 'graduacoes',
+        name: 'Triplo Diamante',
+        fileTitle: 'Triplo_Diamante',
+        serverCandidates: ['Triplo diamente', 'Triplo diamante', 'Triplo Diamante', 'triplo diamente'],
+        defaultWidth: 1080,
+        defaultHeight: 1402,
+        circle: { cx: 0.492, cy: 0.391, r: 0.233 },
+        nameBox: { x: 0.160, y: 0.836, w: 0.680, h: 0.066, textY: 0.870, fontSize: 0.037, fallbackBg: '#050402' },
+        theme: {
+          bgTop: '#382908', bgMid: '#1a1303', bgBot: '#060501',
+          accent: '#facc15', accentDeep: '#a16207', ringLight: '#fef08a', ringDark: '#713f12',
+          arcText: 'TRIPLO DIAMANTE', subtitle: 'NOVA GRADUAÇÃO', footer: 'O PRIMEIRO PASSO DE UMA JORNADA EXTRAORDINÁRIA!',
+          hasDiamonds: true
+        }
       },
       {
         id: 'vip-200',
+        category: 'vip',
         name: 'VIP 200',
-        shortName: 'VIP 200',
         fileTitle: 'VIP_200',
-        ratioLabel: '9:16 • 1080×1920',
+        serverCandidates: ['Vip 200', 'VIP 200', 'vip 200'],
         defaultWidth: 1080,
         defaultHeight: 1920,
-        circle: { cx: 0.500, cy: 0.422, r: 0.222 },
-        nameBox: { x: 0.205, y: 0.620, w: 0.590, h: 0.070, textY: 0.658, fallbackBg: '#060502', maxFontSize: 46 },
-        theme: { primary: '#eab308', secondary: '#171204', ring: '#fde047', subtitle: 'SUPER CLUB DE VENDAS' }
+        circle: { cx: 0.500, cy: 0.422, r: 0.296 },
+        nameBox: { x: 0.230, y: 0.625, w: 0.540, h: 0.058, textY: 0.656, fontSize: 0.033, fallbackBg: '#060502' },
+        theme: {
+          bgTop: '#291f05', bgMid: '#120d02', bgBot: '#050401',
+          accent: '#facc15', accentDeep: '#b45309', ringLight: '#fef08a', ringDark: '#854d0e',
+          arcText: 'SUPER CLUB', subtitle: 'EU SOU', footer: 'FOCO • DISCIPLINA • RESULTADOS',
+          isVip: true, vipPix: 'R$ 3.000,00'
+        }
       },
       {
         id: 'vip-400',
+        category: 'vip',
         name: 'VIP 400',
-        shortName: 'VIP 400',
         fileTitle: 'VIP_400',
-        ratioLabel: '9:16 • 1080×1920',
+        serverCandidates: ['Vip 400', 'VIP 400', 'vip 400'],
         defaultWidth: 1080,
         defaultHeight: 1920,
-        circle: { cx: 0.500, cy: 0.422, r: 0.222 },
-        nameBox: { x: 0.205, y: 0.620, w: 0.590, h: 0.070, textY: 0.658, fallbackBg: '#060502', maxFontSize: 46 },
-        theme: { primary: '#eab308', secondary: '#171204', ring: '#fde047', subtitle: 'SUPER CLUB DE VENDAS' }
+        circle: { cx: 0.500, cy: 0.422, r: 0.296 },
+        nameBox: { x: 0.230, y: 0.625, w: 0.540, h: 0.058, textY: 0.656, fontSize: 0.033, fallbackBg: '#060502' },
+        theme: {
+          bgTop: '#291f05', bgMid: '#120d02', bgBot: '#050401',
+          accent: '#facc15', accentDeep: '#b45309', ringLight: '#fef08a', ringDark: '#854d0e',
+          arcText: 'SUPER CLUB', subtitle: 'EU SOU', footer: 'FOCO • DISCIPLINA • RESULTADOS',
+          isVip: true, vipPix: 'R$ 10.000,00'
+        }
       },
       {
         id: 'vp-500',
+        category: 'vip',
         name: 'VP 500',
-        shortName: 'VP 500',
         fileTitle: 'VP_500',
-        ratioLabel: '9:16 • 1080×1920',
+        serverCandidates: ['Vip 500', 'Vp 500', 'VP 500', 'vip 500'],
         defaultWidth: 1080,
         defaultHeight: 1920,
-        circle: { cx: 0.500, cy: 0.642, r: 0.218 },
-        nameBox: { x: 0.138, y: 0.838, w: 0.724, h: 0.056, textY: 0.868, fallbackBg: '#030c05', maxFontSize: 46 },
-        theme: { primary: '#22c55e', secondary: '#051f0c', ring: '#facc15', subtitle: 'EU SOU VP 500' }
+        circle: { cx: 0.500, cy: 0.642, r: 0.278 },
+        nameBox: { x: 0.090, y: 0.842, w: 0.820, h: 0.048, textY: 0.867, fontSize: 0.030, fallbackBg: '#030c05' },
+        theme: {
+          bgTop: '#083312', bgMid: '#041a09', bgBot: '#020a04',
+          accent: '#4ade80', accentDeep: '#15803d', ringLight: '#facc15', ringDark: '#ca8a04',
+          arcText: 'VP 500', subtitle: 'SORTEIOS DE R$ 5.000,00', footer: 'FAÇA PARTE DA TORCIDA QUE GANHA!',
+          isVp500: true
+        }
       },
       {
         id: 'atl-service',
+        category: 'especiais',
         name: 'Licenciado ATL Service',
-        shortName: 'ATL Service',
         fileTitle: 'Licenciado_ATL_Service',
-        ratioLabel: '9:16 • 1080×1920',
+        serverCandidates: ['Licenciado ATL Service', 'licenciado atl service', 'ATL Service'],
         defaultWidth: 1080,
         defaultHeight: 1920,
-        circle: { cx: 0.402, cy: 0.465, r: 0.165 },
-        nameBox: { x: 0.055, y: 0.588, w: 0.515, h: 0.074, textY: 0.624, fallbackBg: '#030c1f', maxFontSize: 40 },
-        theme: { primary: '#2563eb', secondary: '#061539', ring: '#38bdf8', subtitle: 'NOVO LICENCIADO' }
+        circle: { cx: 0.382, cy: 0.460, r: 0.194 },
+        nameBox: { x: 0.075, y: 0.594, w: 0.475, h: 0.058, textY: 0.624, fontSize: 0.031, fallbackBg: '#030c1f' },
+        theme: {
+          bgTop: '#0b3a8c', bgMid: '#051a45', bgBot: '#02091c',
+          accent: '#38bdf8', accentDeep: '#1d4ed8', ringLight: '#7dd3fc', ringDark: '#0284c7',
+          arcText: 'ATL SERVICE', subtitle: 'NOVO LICENCIADO', footer: 'JUNTOS, CONSTRUÍMOS O FUTURO.',
+          isAtlService: true
+        }
       }
     ];
 
     // =========================================================================
-    // 2. INDEXEDDB STORAGE ('AtlanticaBannersDB_v2')
+    // 2. INDEXEDDB STORAGE ('AtlanticaBannersDB_v3')
     // =========================================================================
-    const DB_NAME = 'AtlanticaBannersDB_v2';
+    const DB_NAME = 'AtlanticaBannersDB_v3';
     const STORE_NAME = 'officialArtworks';
     let dbInstance = null;
 
@@ -660,9 +780,9 @@
     // 3. APPLICATION STATE
     // =========================================================================
     const state = {
-      selectedTemplateId: 'diamante',
-      baseImages: {}, // templateId -> { img: HTMLImageElement, sampledBoxColor: string }
-      customCalibrations: {}, // templateId -> { circle, nameBox }
+      selectedTemplateId: 'bronze',
+      baseImages: {},
+      customCalibrations: {},
       consultantName: '',
       uppercase: true,
       consultantPhoto: null,
@@ -670,24 +790,32 @@
       photoPanX: 0,
       photoPanY: 0,
       innerShadow: true,
+      photoBoost: true,
       isDraggingCanvas: false,
       dragStartX: 0,
       dragStartY: 0,
       dragInitialPanX: 0,
-      dragInitialPanY: 0
+      dragInitialPanY: 0,
+      isPinching: false,
+      pinchInitialDist: 0,
+      pinchInitialZoom: 1.0
     };
 
     // =========================================================================
-    // 4. DOM REFERENCES
+    // 4. DOM ELEMENTS
     // =========================================================================
     const canvas = document.getElementById('banner-canvas');
     const ctx = canvas.getContext('2d');
-    const templateGrid = document.getElementById('template-selector-grid');
+    const templateSelect = document.getElementById('template-select');
+    const artBadgePill = document.getElementById('art-badge-pill');
     const nameInput = document.getElementById('consultant-name-input');
     const clearNameBtn = document.getElementById('clear-name-btn');
     const uppercaseToggle = document.getElementById('uppercase-toggle');
     const photoDropzone = document.getElementById('photo-dropzone');
     const photoInput = document.getElementById('consultant-photo-input');
+    const photoUploadTitle = document.getElementById('photo-upload-title');
+    const photoUploadSub = document.getElementById('photo-upload-sub');
+    const photoControlsPanel = document.getElementById('photo-controls-panel');
     const zoomSlider = document.getElementById('photo-zoom-slider');
     const zoomLabel = document.getElementById('zoom-value-label');
     const panXSlider = document.getElementById('photo-pan-x-slider');
@@ -695,19 +823,16 @@
     const panYSlider = document.getElementById('photo-pan-y-slider');
     const panYLabel = document.getElementById('pan-y-label');
     const innerShadowToggle = document.getElementById('inner-shadow-toggle');
+    const photoBoostToggle = document.getElementById('photo-boost-toggle');
     const resetPhotoBtn = document.getElementById('reset-photo-transform-btn');
     const singleArtInput = document.getElementById('single-art-input');
     const batchArtInput = document.getElementById('batch-art-input');
     const removeArtBtn = document.getElementById('remove-art-btn');
     const savedArtsBadge = document.getElementById('saved-arts-badge');
-    const artStatusDot = document.getElementById('art-status-dot');
     const artStatusTitle = document.getElementById('art-status-title');
     const artStatusSub = document.getElementById('art-status-sub');
-    const previewModePill = document.getElementById('preview-mode-pill');
-    const templateRatioBadge = document.getElementById('template-ratio-badge');
     const globalDropOverlay = document.getElementById('global-drop-overlay');
 
-    // Fine-tuning inputs
     const calCircleX = document.getElementById('cal-circle-x');
     const calCircleY = document.getElementById('cal-circle-y');
     const calCircleR = document.getElementById('cal-circle-r');
@@ -716,25 +841,24 @@
     const calNameSize = document.getElementById('cal-name-size');
     const resetCalBtn = document.getElementById('reset-calibration-btn');
 
-    // Action buttons
     const downloadBtn = document.getElementById('download-btn');
-    const copyBtn = document.getElementById('copy-btn');
+    const shareBtn = document.getElementById('share-btn');
     const nextConsultantBtn = document.getElementById('next-consultant-btn');
 
     // =========================================================================
-    // 5. TOAST NOTIFICATIONS
+    // 5. iOS TOAST NOTIFICATIONS
     // =========================================================================
     function showToast(message, type = 'success') {
       const container = document.getElementById('toast-container');
       const toast = document.createElement('div');
-      const styles = {
-        success: 'bg-emerald-950/95 border-emerald-500/50 text-emerald-200',
-        info: 'bg-slate-900/95 border-gold-500/50 text-gold-200',
-        error: 'bg-red-950/95 border-red-500/50 text-red-200'
+      const dotColors = {
+        success: 'bg-iosGreen',
+        info: 'bg-iosBlue',
+        error: 'bg-red-500'
       };
-      toast.className = `pointer-events-auto px-4 py-3 rounded-xl border shadow-2xl text-xs font-semibold flex items-center gap-2.5 transform transition-all duration-300 translate-y-2 opacity-0 ${styles[type] || styles.info}`;
+      toast.className = 'pointer-events-auto px-4 py-3 rounded-2xl bg-white/95 backdrop-blur-xl border border-iosSep shadow-lg text-xs sm:text-sm font-semibold text-iosText flex items-center gap-2.5 transform transition-all duration-300 translate-y-2 opacity-0';
       toast.innerHTML = `
-        <span class="w-2 h-2 rounded-full ${type === 'success' ? 'bg-emerald-400' : type === 'error' ? 'bg-red-400' : 'bg-gold-400'}"></span>
+        <span class="w-2.5 h-2.5 rounded-full shrink-0 ${dotColors[type] || dotColors.info}"></span>
         <span>${message}</span>
       `;
       container.appendChild(toast);
@@ -742,11 +866,11 @@
       setTimeout(() => {
         toast.classList.add('translate-y-2', 'opacity-0');
         setTimeout(() => toast.remove(), 300);
-      }, 3200);
+      }, 3000);
     }
 
     // =========================================================================
-    // 6. DYNAMIC INNER BOX COLOR SAMPLING
+    // 6. SMART COLOR SAMPLING FOR NAME BOX
     // =========================================================================
     function sampleInnerBoxColor(img, tpl) {
       try {
@@ -756,7 +880,6 @@
         const octx = offscreen.getContext('2d');
         octx.drawImage(img, 0, 0);
 
-        // Sample points just inside the left & right padding of the name box (avoiding center white text and outer border)
         const bx = tpl.nameBox.x * offscreen.width;
         const by = tpl.nameBox.y * offscreen.height;
         const bw = tpl.nameBox.w * offscreen.width;
@@ -765,16 +888,15 @@
         const sampleCoords = [
           [Math.round(bx + bw * 0.08), Math.round(by + bh * 0.5)],
           [Math.round(bx + bw * 0.92), Math.round(by + bh * 0.5)],
-          [Math.round(bx + bw * 0.12), Math.round(by + bh * 0.25)],
-          [Math.round(bx + bw * 0.88), Math.round(by + bh * 0.75)]
+          [Math.round(bx + bw * 0.14), Math.round(by + bh * 0.25)],
+          [Math.round(bx + bw * 0.86), Math.round(by + bh * 0.75)]
         ];
 
         let rSum = 0, gSum = 0, bSum = 0, count = 0;
         for (const [sx, sy] of sampleCoords) {
           if (sx >= 0 && sx < offscreen.width && sy >= 0 && sy < offscreen.height) {
             const pixel = octx.getImageData(sx, sy, 1, 1).data;
-            // Ignore bright white pixels in case a long placeholder text reached the edge
-            if (pixel[0] < 120 && pixel[1] < 120 && pixel[2] < 120) {
+            if (pixel[0] < 110 && pixel[1] < 110 && pixel[2] < 110) {
               rSum += pixel[0];
               gSum += pixel[1];
               bSum += pixel[2];
@@ -784,22 +906,50 @@
         }
 
         if (count > 0) {
-          const r = Math.round(rSum / count);
-          const g = Math.round(gSum / count);
-          const b = Math.round(bSum / count);
-          return `rgb(${r}, ${g}, ${b})`;
+          return `rgb(${Math.round(rSum / count)}, ${Math.round(gSum / count)}, ${Math.round(bSum / count)})`;
         }
-      } catch (e) {
-        console.warn('Fallback color sampling used:', e);
-      }
+      } catch (e) {}
       return tpl.nameBox.fallbackBg;
     }
 
     // =========================================================================
-    // 7. TEMPLATE & CALIBRATION HELPERS
+    // 7. AUTO-LOAD SERVER IMAGES (GITHUB PAGES ./ + EXTENSIONS)
+    // =========================================================================
+    function tryLoadImageFromUrl(url) {
+      return new Promise((resolve, reject) => {
+        const img = new Image();
+        img.crossOrigin = 'anonymous';
+        img.onload = () => resolve(img);
+        img.onerror = () => reject();
+        img.src = url;
+      });
+    }
+
+    async function autoDiscoverServerTemplates() {
+      const extensions = ['jpg', 'png', 'jpeg'];
+      const tasks = TEMPLATES.map(async (tpl) => {
+        if (state.baseImages[tpl.id]) return;
+        for (const baseName of tpl.serverCandidates) {
+          for (const ext of extensions) {
+            const candidateUrl = `./${encodeURIComponent(baseName + '.' + ext)}`;
+            try {
+              const img = await tryLoadImageFromUrl(candidateUrl);
+              const sampledBoxColor = sampleInnerBoxColor(img, tpl);
+              state.baseImages[tpl.id] = { img, sampledBoxColor, source: 'server' };
+              return;
+            } catch (e) {}
+          }
+        }
+      });
+
+      await Promise.all(tasks);
+    }
+
+    // =========================================================================
+    // 8. TEMPLATE & CALIBRATION STATE SYNC
     // =========================================================================
     function getActiveTemplate() {
-      return TEMPLATES.find(t => t.id === state.selectedTemplateId) || TEMPLATES[0];
+      return TEMPLATES.find(t => t.id === state.selectedTemplateId) || TEMPLATES[1];
     }
 
     function getActiveConfig() {
@@ -822,149 +972,365 @@
       calCircleR.value = cfg.circle.r.toFixed(3);
       calNameBoxY.value = cfg.nameBox.y.toFixed(3);
       calNameTextY.value = cfg.nameBox.textY.toFixed(3);
-      calNameSize.value = cfg.nameBox.maxFontSize;
+      calNameSize.value = cfg.nameBox.fontSize.toFixed(3);
     }
 
     function updateTemplateUI() {
       const tpl = getActiveTemplate();
+      templateSelect.value = tpl.id;
       const baseRecord = state.baseImages[tpl.id];
       const hasBaseImage = Boolean(baseRecord);
       const savedCount = Object.keys(state.baseImages).length;
 
-      savedArtsBadge.textContent = `${savedCount}/${TEMPLATES.length} artes salvas`;
+      savedArtsBadge.textContent = savedCount > 0
+        ? `${savedCount}/${TEMPLATES.length} artes oficiais`
+        : `${TEMPLATES.length} modelos HD`;
 
       if (hasBaseImage) {
-        const w = baseRecord.img.naturalWidth || tpl.defaultWidth;
-        const h = baseRecord.img.naturalHeight || tpl.defaultHeight;
-        templateRatioBadge.textContent = `Nativo • ${w}×${h}`;
-        artStatusDot.className = 'w-2.5 h-2.5 rounded-full bg-emerald-400 shrink-0';
-        artStatusTitle.textContent = `Arte Oficial Ativa (${tpl.name})`;
-        artStatusSub.textContent = 'Salva no navegador (IndexedDB v2)';
-        removeArtBtn.classList.remove('hidden');
-        previewModePill.className = 'text-[10px] font-semibold px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/30';
-        previewModePill.textContent = 'Arte Oficial PNG';
-      } else {
-        templateRatioBadge.textContent = tpl.ratioLabel;
-        artStatusDot.className = 'w-2.5 h-2.5 rounded-full bg-amber-400 shrink-0';
-        artStatusTitle.textContent = 'Prévia Vetorial (Aguardando PNG)';
-        artStatusSub.textContent = 'Carregue a arte oficial acima para fundo 100% real';
-        removeArtBtn.classList.add('hidden');
-        previewModePill.className = 'text-[10px] font-semibold px-2 py-0.5 rounded-full bg-amber-500/15 text-amber-300 border border-amber-500/30';
-        previewModePill.textContent = 'Prévia Vetorial';
-      }
+        artBadgePill.className = 'text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-iosGreen/15 text-emerald-700';
+        artBadgePill.textContent = 'Arte Oficial';
+        artStatusTitle.textContent = `Arte Oficial (${tpl.name})`;
+        artStatusSub.textContent = baseRecord.source === 'server'
+          ? 'Carregada automaticamente do servidor'
+          : 'Salva localmente neste aparelho';
 
-      document.querySelectorAll('[data-template-btn]').forEach(btn => {
-        const id = btn.getAttribute('data-template-btn');
-        const isSelected = id === tpl.id;
-        const hasArt = Boolean(state.baseImages[id]);
-        btn.className = isSelected
-          ? 'relative px-2.5 py-2.5 rounded-xl bg-gradient-to-br from-gold-500/25 to-gold-600/10 border-2 border-gold-500 text-white font-display font-bold text-[11px] text-left transition shadow-md shadow-gold-500/10 flex items-center justify-between gap-1.5'
-          : 'relative px-2.5 py-2.5 rounded-xl bg-obsidian/85 hover:bg-slate-800/80 border border-slate-800 text-slate-300 font-display font-semibold text-[11px] text-left transition flex items-center justify-between gap-1.5';
-
-        const dot = btn.querySelector('.art-indicator');
-        if (dot) {
-          dot.className = `art-indicator w-2 h-2 rounded-full shrink-0 ${hasArt ? 'bg-emerald-400 shadow-[0_0_6px_rgba(52,211,153,0.8)]' : 'bg-amber-500/60'}`;
-          dot.title = hasArt ? 'Arte oficial salva' : 'Usando prévia vetorial';
+        if (baseRecord.source === 'local') {
+          removeArtBtn.classList.remove('hidden');
+        } else {
+          removeArtBtn.classList.add('hidden');
         }
-      });
+      } else {
+        artBadgePill.className = 'text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-iosBlue/10 text-iosBlue';
+        artBadgePill.textContent = 'Modelo 3D HD';
+        artStatusTitle.textContent = `Modelo Vetorial 3D (${tpl.name})`;
+        artStatusSub.textContent = 'Pronto para uso ou carregue a arte .jpg/.png';
+        removeArtBtn.classList.add('hidden');
+      }
 
       syncCalibrationInputs();
       renderBanner();
     }
 
-    function buildTemplateSelector() {
-      templateGrid.innerHTML = '';
-      TEMPLATES.forEach(tpl => {
-        const btn = document.createElement('button');
-        btn.type = 'button';
-        btn.setAttribute('data-template-btn', tpl.id);
-        btn.innerHTML = `
-          <span class="truncate">${tpl.shortName}</span>
-          <span class="art-indicator w-2 h-2 rounded-full bg-amber-500/60 shrink-0"></span>
-        `;
-        btn.addEventListener('click', () => {
-          state.selectedTemplateId = tpl.id;
-          updateTemplateUI();
-        });
-        templateGrid.appendChild(btn);
-      });
-    }
+    templateSelect.addEventListener('change', (e) => {
+      state.selectedTemplateId = e.target.value;
+      updateTemplateUI();
+    });
 
     // =========================================================================
-    // 8. VECTOR FALLBACK RENDERER
+    // 9. HIGH-DEFINITION LUXURY VECTOR RENDERER (FALLBACK WHEN JPG NOT LOADED)
     // =========================================================================
-    function drawVectorFallbackBackground(ctx, cfg, W, H) {
+    function drawCurvedTextOnBottomArc(ctx, text, cx, cy, radius, fontSpec, color) {
+      ctx.save();
+      ctx.font = fontSpec;
+      ctx.fillStyle = color;
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+
+      const chars = text.split('');
+      const charWidths = chars.map(c => ctx.measureText(c).width);
+      const spacing = 4;
+      const totalArcLen = charWidths.reduce((a, b) => a + b, 0) + spacing * (chars.length - 1);
+      const totalAngle = totalArcLen / radius;
+
+      let currentAngle = Math.PI / 2 + totalAngle / 2;
+
+      for (let i = 0; i < chars.length; i++) {
+        const cw = charWidths[i];
+        const charAngle = cw / radius;
+        const theta = currentAngle - charAngle / 2;
+
+        const x = cx + radius * Math.cos(theta);
+        const y = cy + radius * Math.sin(theta);
+
+        ctx.save();
+        ctx.translate(x, y);
+        ctx.rotate(theta - Math.PI / 2);
+        ctx.fillText(chars[i], 0, 0);
+        ctx.restore();
+
+        currentAngle -= (charAngle + spacing / radius);
+      }
+      ctx.restore();
+    }
+
+    function drawAtlanticaFlower(ctx, cx, cy, scale, fillStyle) {
+      ctx.save();
+      ctx.translate(cx, cy);
+      ctx.scale(scale, scale);
+      ctx.fillStyle = fillStyle;
+
+      const petals = [
+        { x: 0, y: -14, rx: 11, ry: 20, rot: 0 },
+        { x: -20, y: -6, rx: 9, ry: 16, rot: -0.55 },
+        { x: 20, y: -6, rx: 9, ry: 16, rot: 0.55 },
+        { x: -16, y: 14, rx: 8, ry: 14, rot: -2.3 },
+        { x: 16, y: 14, rx: 8, ry: 14, rot: 2.3 },
+        { x: 0, y: -36, rx: 5, ry: 7, rot: 0 },
+        { x: -28, y: -22, rx: 4.5, ry: 6, rot: -0.6 },
+        { x: 28, y: -22, rx: 4.5, ry: 6, rot: 0.6 }
+      ];
+
+      for (const p of petals) {
+        ctx.beginPath();
+        ctx.ellipse(p.x, p.y, p.rx, p.ry, p.rot, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      ctx.restore();
+    }
+
+    function drawLuxuryVectorBanner(ctx, cfg, W, H) {
+      const t = cfg.theme;
       const cx = cfg.circle.cx * W;
       const cy = cfg.circle.cy * H;
       const r = cfg.circle.r * W;
 
-      const bgGrad = ctx.createRadialGradient(cx, cy * 0.85, r * 0.15, W * 0.5, H * 0.5, H * 0.85);
-      bgGrad.addColorStop(0, cfg.theme.primary + '55');
-      bgGrad.addColorStop(0.45, cfg.theme.secondary);
-      bgGrad.addColorStop(1, '#040508');
+      const bgGrad = ctx.createRadialGradient(cx, cy * 0.85, r * 0.1, W * 0.5, H * 0.45, H * 0.85);
+      bgGrad.addColorStop(0, t.bgTop);
+      bgGrad.addColorStop(0.52, t.bgMid);
+      bgGrad.addColorStop(1, t.bgBot);
       ctx.fillStyle = bgGrad;
       ctx.fillRect(0, 0, W, H);
 
-      // Subtle watermark
+      for (const lx of [W * 0.14, W * 0.86]) {
+        const beamGrad = ctx.createLinearGradient(lx, 0, W * 0.5, H * 0.52);
+        beamGrad.addColorStop(0, t.accent + '55');
+        beamGrad.addColorStop(1, 'rgba(0,0,0,0)');
+        ctx.fillStyle = beamGrad;
+        ctx.beginPath();
+        ctx.moveTo(lx - 35, 0);
+        ctx.lineTo(lx + 35, 0);
+        ctx.lineTo(lx + (lx < W * 0.5 ? 260 : -80), H * 0.55);
+        ctx.lineTo(lx + (lx < W * 0.5 ? 80 : -260), H * 0.55);
+        ctx.closePath();
+        ctx.fill();
+      }
+
       ctx.save();
       ctx.fillStyle = 'rgba(255, 255, 255, 0.045)';
-      ctx.font = '900 84px Montserrat, sans-serif';
+      ctx.font = `900 ${Math.round(W * 0.082)}px Montserrat, sans-serif`;
       ctx.textAlign = 'center';
-      ctx.fillText('OZÔNIO É VIDA!', W * 0.5, cy - r * 0.45);
-      ctx.fillText('OZÔNIO É VIDA!', W * 0.5, cy + r * 0.15);
+      ctx.fillText('OZÔNIO É VIDA!', W * 0.5, cy - r * 0.55);
+      ctx.fillText('OZÔNIO É VIDA!', W * 0.5, cy + r * 0.05);
+      ctx.fillText('OZÔNIO É VIDA!', W * 0.5, cy + r * 0.65);
       ctx.restore();
 
-      // Atlântica Natural top logo
       ctx.save();
-      ctx.fillStyle = '#ffffff';
-      ctx.textAlign = 'center';
-      ctx.font = '800 34px Montserrat, sans-serif';
-      ctx.fillText('Atlântica', W * 0.5, 115);
-      ctx.font = '500 22px Montserrat, sans-serif';
-      ctx.fillText('natural', W * 0.5, 142);
-
-      ctx.beginPath();
-      ctx.ellipse(W * 0.5, 62, 10, 18, 0, 0, Math.PI * 2);
-      ctx.ellipse(W * 0.5 - 18, 70, 8, 14, -0.5, 0, Math.PI * 2);
-      ctx.ellipse(W * 0.5 + 18, 70, 8, 14, 0.5, 0, Math.PI * 2);
-      ctx.fill();
+      for (let i = 0; i < 42; i++) {
+        const sx = ((i * 197) % 100) / 100 * W;
+        const sy = ((i * 313) % 75) / 100 * H;
+        const sr = (i % 3) + 1.2;
+        ctx.fillStyle = i % 2 === 0 ? t.ringLight + '66' : 'rgba(255,255,255,0.35)';
+        ctx.beginPath();
+        ctx.arc(sx, sy, sr, 0, Math.PI * 2);
+        ctx.fill();
+      }
       ctx.restore();
 
-      // Outer Metallic Ring
-      const ringThickness = r * 0.22;
-      const ringGrad = ctx.createLinearGradient(cx - r, cy - r, cx + r, cy + r);
-      ringGrad.addColorStop(0, cfg.theme.ring);
-      ringGrad.addColorStop(0.5, cfg.theme.primary);
-      ringGrad.addColorStop(1, '#ffffff');
+      ctx.save();
+      for (let wIdx = 0; wIdx < 3; wIdx++) {
+        ctx.strokeStyle = wIdx === 1 ? t.ringLight + '99' : t.accent + '66';
+        ctx.lineWidth = wIdx === 1 ? 3.5 : 2;
+        ctx.beginPath();
+        ctx.moveTo(0, H * (0.38 + wIdx * 0.03));
+        ctx.bezierCurveTo(W * 0.16, H * 0.45, W * 0.12, H * 0.58, W * 0.28, H * 0.62);
+        ctx.stroke();
+
+        ctx.beginPath();
+        ctx.moveTo(W, H * (0.38 + wIdx * 0.03));
+        ctx.bezierCurveTo(W * 0.84, H * 0.45, W * 0.88, H * 0.58, W * 0.72, H * 0.62);
+        ctx.stroke();
+      }
+      ctx.restore();
+
+      const logoColor = t.isWelcome ? t.ringLight : '#ffffff';
+      drawAtlanticaFlower(ctx, W * 0.5, H * 0.058, W / 1150, logoColor);
+      ctx.save();
+      ctx.fillStyle = logoColor;
+      ctx.textAlign = 'center';
+      ctx.font = `700 ${Math.round(W * 0.032)}px Montserrat, sans-serif`;
+      ctx.fillText('Atlântica', W * 0.5, H * 0.108);
+      ctx.font = `500 ${Math.round(W * 0.021)}px Montserrat, sans-serif`;
+      ctx.fillText('natural', W * 0.5, H * 0.128);
+      ctx.restore();
+
+      if (!t.isWelcome && !t.isVip && !t.isVp500 && !t.isAtlService) {
+        const podiumTopY = cy + r * 1.15;
+        const tiers = [
+          { rx: W * 0.31, ry: H * 0.022, y: podiumTopY, h: H * 0.022 },
+          { rx: W * 0.38, ry: H * 0.026, y: podiumTopY + H * 0.022, h: H * 0.024 },
+          { rx: W * 0.45, ry: H * 0.030, y: podiumTopY + H * 0.046, h: H * 0.028 },
+          { rx: W * 0.52, ry: H * 0.034, y: podiumTopY + H * 0.074, h: H * 0.032 }
+        ];
+        for (const tier of tiers) {
+          const pGrad = ctx.createLinearGradient(W * 0.5 - tier.rx, tier.y, W * 0.5 + tier.rx, tier.y);
+          pGrad.addColorStop(0, '#050608');
+          pGrad.addColorStop(0.25, t.accentDeep);
+          pGrad.addColorStop(0.5, t.ringLight);
+          pGrad.addColorStop(0.75, t.accentDeep);
+          pGrad.addColorStop(1, '#050608');
+
+          ctx.fillStyle = pGrad;
+          ctx.beginPath();
+          ctx.ellipse(W * 0.5, tier.y + tier.h, tier.rx, tier.ry, 0, 0, Math.PI);
+          ctx.lineTo(W * 0.5 - tier.rx, tier.y);
+          ctx.ellipse(W * 0.5, tier.y, tier.rx, tier.ry, 0, Math.PI, 0, true);
+          ctx.closePath();
+          ctx.fill();
+
+          ctx.fillStyle = t.bgMid;
+          ctx.beginPath();
+          ctx.ellipse(W * 0.5, tier.y, tier.rx, tier.ry, 0, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.strokeStyle = t.ringLight + '88';
+          ctx.lineWidth = 2;
+          ctx.stroke();
+        }
+      }
+
+      const ringWidth = t.isWelcome ? r * 0.045 : r * 0.24;
+      const outerR = r + ringWidth;
+      const ringGrad = ctx.createLinearGradient(cx - outerR, cy - outerR, cx + outerR, cy + outerR);
+      ringGrad.addColorStop(0, t.ringDark);
+      ringGrad.addColorStop(0.28, t.ringLight);
+      ringGrad.addColorStop(0.52, t.accent);
+      ringGrad.addColorStop(0.78, t.ringLight);
+      ringGrad.addColorStop(1, t.ringDark);
 
       ctx.save();
       ctx.beginPath();
-      ctx.arc(cx, cy, r + ringThickness, 0, Math.PI * 2);
+      ctx.arc(cx, cy, outerR, 0, Math.PI * 2);
       ctx.fillStyle = ringGrad;
-      ctx.shadowColor = 'rgba(0,0,0,0.65)';
-      ctx.shadowBlur = 35;
+      ctx.shadowColor = t.accent + '66';
+      ctx.shadowBlur = 36;
       ctx.fill();
 
       ctx.beginPath();
       ctx.arc(cx, cy, r, 0, Math.PI * 2);
-      ctx.fillStyle = '#f8fafc';
+      ctx.fillStyle = '#ffffff';
       ctx.fill();
+      ctx.lineWidth = 3;
+      ctx.strokeStyle = t.ringDark;
+      ctx.stroke();
       ctx.restore();
 
-      // Rank Title
-      const titleY = cfg.id === 'vp-500' ? H * 0.22 : (cfg.id === 'atl-service' ? H * 0.77 : cy + r + ringThickness + 135);
+      if (!t.isWelcome && !t.isAtlService) {
+        const arcRadius = r + ringWidth * 0.52;
+        const arcFontSize = Math.round(ringWidth * (t.arcText.length > 10 ? 0.44 : 0.54));
+        drawCurvedTextOnBottomArc(
+          ctx,
+          t.arcText,
+          cx,
+          cy,
+          arcRadius,
+          `900 ${arcFontSize}px Montserrat, sans-serif`,
+          '#090a0f'
+        );
+      }
+
+      if (!t.isWelcome && !t.isVip && !t.isVp500 && !t.isAtlService) {
+        const pinX = cx + outerR * 0.88;
+        const pinY = cy + outerR * 0.58;
+        const pinR = r * 0.42;
+
+        ctx.save();
+        ctx.beginPath();
+        ctx.arc(pinX, pinY, pinR, 0, Math.PI * 2);
+        ctx.fillStyle = ringGrad;
+        ctx.shadowColor = 'rgba(0,0,0,0.75)';
+        ctx.shadowBlur = 22;
+        ctx.fill();
+
+        ctx.beginPath();
+        ctx.arc(pinX, pinY, pinR * 0.78, 0, Math.PI * 2);
+        ctx.fillStyle = t.bgMid;
+        ctx.fill();
+
+        drawAtlanticaFlower(ctx, pinX, pinY - pinR * 0.04, pinR / 58, t.ringLight);
+        ctx.restore();
+      }
+
       ctx.save();
       ctx.textAlign = 'center';
-      ctx.fillStyle = '#e2e8f0';
-      ctx.font = '600 28px Montserrat, sans-serif';
-      ctx.fillText(cfg.theme.subtitle, W * 0.5, titleY);
 
-      ctx.fillStyle = cfg.theme.ring;
-      ctx.font = '900 70px Montserrat, sans-serif';
-      ctx.fillText(cfg.name.toUpperCase(), W * 0.5, titleY + 74);
+      if (t.isWelcome) {
+        const sejaY = H * 0.745;
+        const titleGrad = ctx.createLinearGradient(0, sejaY - 50, 0, sejaY + 25);
+        titleGrad.addColorStop(0, '#fff7cc');
+        titleGrad.addColorStop(0.5, '#e6b84c');
+        titleGrad.addColorStop(1, '#9c6f16');
+        ctx.fillStyle = titleGrad;
+        ctx.font = `900 ${Math.round(W * 0.115)}px Montserrat, sans-serif`;
+        ctx.fillText('SEJA', W * 0.5, sejaY);
+
+        ctx.fillStyle = t.ringLight;
+        ctx.font = `400 ${Math.round(W * 0.085)}px "Great Vibes", cursive`;
+        ctx.fillText('Bem-vindo(a)!', W * 0.5, sejaY + H * 0.048);
+      } else if (t.isVip) {
+        ctx.fillStyle = t.ringLight;
+        ctx.font = `900 ${Math.round(W * 0.072)}px Montserrat, sans-serif`;
+        ctx.fillText('SUPER CLUB DE VENDAS', W * 0.5, H * 0.195);
+
+        ctx.fillStyle = '#ffffff';
+        ctx.font = `700 ${Math.round(W * 0.036)}px Montserrat, sans-serif`;
+        ctx.fillText('EU SOU', W * 0.5, H * 0.725);
+
+        ctx.fillStyle = t.ringLight;
+        ctx.font = `900 ${Math.round(W * 0.11)}px Montserrat, sans-serif`;
+        ctx.fillText(cfg.name.toUpperCase(), W * 0.5, H * 0.785);
+
+        ctx.fillStyle = t.accent;
+        ctx.font = `800 ${Math.round(W * 0.052)}px Montserrat, sans-serif`;
+        ctx.fillText(`PIX ${t.vipPix}`, W * 0.5, H * 0.885);
+      } else if (t.isVp500) {
+        ctx.fillStyle = '#ffffff';
+        ctx.font = `800 ${Math.round(W * 0.045)}px Montserrat, sans-serif`;
+        ctx.fillText('EU SOU', W * 0.5, H * 0.19);
+
+        ctx.fillStyle = t.ringLight;
+        ctx.font = `900 ${Math.round(W * 0.135)}px Montserrat, sans-serif`;
+        ctx.fillText('VP 500', W * 0.5, H * 0.275);
+
+        ctx.fillStyle = t.accent;
+        ctx.font = `800 ${Math.round(W * 0.042)}px Montserrat, sans-serif`;
+        ctx.fillText('SORTEIOS DE R$ 5.000,00 NO PIX', W * 0.5, H * 0.34);
+      } else if (t.isAtlService) {
+        ctx.fillStyle = '#ffffff';
+        ctx.font = `900 ${Math.round(W * 0.105)}px Montserrat, sans-serif`;
+        ctx.fillText('PARABÉNS!', W * 0.5, H * 0.225);
+
+        ctx.fillStyle = '#e2e8f0';
+        ctx.font = `600 ${Math.round(W * 0.032)}px Montserrat, sans-serif`;
+        ctx.fillText('NOVO LICENCIADO', W * 0.5, H * 0.735);
+
+        ctx.fillStyle = t.ringLight;
+        ctx.font = `900 ${Math.round(W * 0.075)}px Montserrat, sans-serif`;
+        ctx.fillText('ATL SERVICE', W * 0.5, H * 0.790);
+      } else {
+        const scriptY = H * 0.688;
+        ctx.fillStyle = '#ffffff';
+        ctx.font = `400 ${Math.round(W * 0.088)}px "Great Vibes", cursive`;
+        ctx.fillText('Parabéns', W * 0.5, scriptY);
+
+        ctx.fillStyle = '#e2e8f0';
+        ctx.font = `500 ${Math.round(W * 0.031)}px Montserrat, sans-serif`;
+        ctx.fillText(t.subtitle, W * 0.5, scriptY + H * 0.025);
+
+        const rankY = scriptY + H * 0.082;
+        const rankGrad = ctx.createLinearGradient(0, rankY - 55, 0, rankY + 15);
+        rankGrad.addColorStop(0, t.ringLight);
+        rankGrad.addColorStop(0.55, t.accent);
+        rankGrad.addColorStop(1, t.accentDeep);
+        ctx.fillStyle = rankGrad;
+        const rankFontSize = cfg.name.length > 12 ? Math.round(W * 0.074) : Math.round(W * 0.095);
+        ctx.font = `900 ${rankFontSize}px Montserrat, sans-serif`;
+        ctx.fillText(cfg.name.toUpperCase(), W * 0.5, rankY);
+
+        ctx.fillStyle = t.ringLight;
+        ctx.font = `600 ${Math.round(W * 0.023)}px Montserrat, sans-serif`;
+        ctx.fillText('E M P R E E N D E D O R ( A )', W * 0.5, cfg.nameBox.y * H - H * 0.012);
+      }
       ctx.restore();
 
-      // Name Box
       const bx = cfg.nameBox.x * W;
       const by = cfg.nameBox.y * H;
       const bw = cfg.nameBox.w * W;
@@ -972,31 +1338,33 @@
 
       ctx.save();
       ctx.beginPath();
-      ctx.roundRect(bx, by, bw, bh, 22);
+      ctx.roundRect(bx, by, bw, bh, bh * 0.28);
       ctx.fillStyle = cfg.nameBox.fallbackBg;
       ctx.fill();
-      ctx.lineWidth = 3;
-      ctx.strokeStyle = cfg.theme.ring;
+      ctx.lineWidth = 3.5;
+      ctx.strokeStyle = t.ringLight;
+      ctx.shadowColor = t.accent;
+      ctx.shadowBlur = 18;
       ctx.stroke();
       ctx.restore();
 
       ctx.save();
-      ctx.fillStyle = 'rgba(255,255,255,0.45)';
-      ctx.font = '600 18px Inter, sans-serif';
       ctx.textAlign = 'center';
-      ctx.fillText('PRÉVIA VETORIAL • CARREGUE AS ARTES PNG OFICIAIS NO TOPO', W * 0.5, H - 24);
+      ctx.fillStyle = t.ringLight;
+      ctx.font = `700 ${Math.round(W * 0.022)}px Montserrat, sans-serif`;
+      ctx.fillText(t.footer, W * 0.5, H * 0.962);
+      drawAtlanticaFlower(ctx, W * 0.5, H * 0.982, W / 2600, t.accent);
       ctx.restore();
     }
 
     // =========================================================================
-    // 9. HIGH-RESOLUTION CANVAS RENDERING ENGINE
+    // 10. MAIN BANNER COMPOSITOR
     // =========================================================================
     function renderBanner() {
       const cfg = getActiveConfig();
       const baseRecord = state.baseImages[cfg.id];
       const baseImg = baseRecord ? baseRecord.img : null;
 
-      // Render at full native image resolution when official PNG is loaded
       const W = baseImg ? (baseImg.naturalWidth || cfg.defaultWidth) : cfg.defaultWidth;
       const H = baseImg ? (baseImg.naturalHeight || cfg.defaultHeight) : cfg.defaultHeight;
 
@@ -1011,14 +1379,12 @@
       const cy = cfg.circle.cy * H;
       const r = cfg.circle.r * W;
 
-      // 1. Background Artwork
       if (baseImg) {
         ctx.drawImage(baseImg, 0, 0, W, H);
       } else {
-        drawVectorFallbackBackground(ctx, cfg, W, H);
+        drawLuxuryVectorBanner(ctx, cfg, W, H);
       }
 
-      // 2. Consultant Photo inside Circular Clip Path
       ctx.save();
       ctx.beginPath();
       ctx.arc(cx, cy, r, 0, Math.PI * 2);
@@ -1043,12 +1409,16 @@
         const drawX = cx - drawW / 2 + state.photoPanX * scaleFactor;
         const drawY = cy - drawH / 2 + state.photoPanY * scaleFactor;
 
+        if (state.photoBoost) {
+          ctx.filter = 'contrast(1.05) saturate(1.06) brightness(1.02)';
+        }
         ctx.drawImage(img, drawX, drawY, drawW, drawH);
+        ctx.filter = 'none';
       } else {
-        ctx.fillStyle = baseImg ? 'rgba(241, 245, 249, 0.94)' : '#f1f5f9';
+        ctx.fillStyle = '#F2F2F7';
         ctx.fillRect(cx - r, cy - r, r * 2, r * 2);
 
-        ctx.fillStyle = '#94a3b8';
+        ctx.fillStyle = '#AEAEB2';
         ctx.beginPath();
         ctx.arc(cx, cy - r * 0.14, r * 0.24, 0, Math.PI * 2);
         ctx.fill();
@@ -1057,10 +1427,10 @@
         ctx.arc(cx, cy + r * 0.58, r * 0.44, Math.PI, 0);
         ctx.fill();
 
-        ctx.fillStyle = '#475569';
-        ctx.font = `700 ${Math.round(r * 0.11)}px Inter, sans-serif`;
+        ctx.fillStyle = '#6E6E73';
+        ctx.font = `700 ${Math.round(r * 0.105)}px -apple-system, Inter, sans-serif`;
         ctx.textAlign = 'center';
-        ctx.fillText('FOTO DO CONSULTOR', cx, cy + r * 0.72);
+        ctx.fillText('SUA FOTO AQUI', cx, cy + r * 0.72);
       }
 
       if (state.innerShadow && state.consultantPhoto) {
@@ -1073,7 +1443,6 @@
 
       ctx.restore();
 
-      // 3. Cover Original "SEU NOME" & Render Consultant Name
       const rawName = state.consultantName.trim();
       const displayName = rawName
         ? (state.uppercase ? rawName.toUpperCase() : rawName)
@@ -1086,9 +1455,8 @@
       const textCenterX = bx + bw * 0.5;
       const textCenterY = cfg.nameBox.textY * H;
 
-      // Inset patch inside the neon/gold outline so border strokes remain 100% untouched
       if (baseImg || rawName) {
-        const padX = bw * 0.035;
+        const padX = bw * 0.04;
         const padY = bh * 0.16;
         const innerX = bx + padX;
         const innerY = by + padY;
@@ -1106,10 +1474,8 @@
         ctx.restore();
       }
 
-      // Dynamic font scaling to fit comfortably inside the name box
-      const resScale = W / cfg.defaultWidth;
-      let fontSize = Math.round(cfg.nameBox.maxFontSize * resScale);
-      const minFontSize = Math.round(18 * resScale);
+      let fontSize = Math.round(cfg.nameBox.fontSize * W);
+      const minFontSize = Math.round(0.017 * W);
       const maxTextWidth = bw * 0.88;
 
       ctx.save();
@@ -1122,14 +1488,14 @@
       ctx.fillStyle = '#ffffff';
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
-      ctx.shadowColor = 'rgba(0, 0, 0, 0.55)';
-      ctx.shadowBlur = 6 * resScale;
+      ctx.shadowColor = 'rgba(0, 0, 0, 0.65)';
+      ctx.shadowBlur = 6 * (W / 1080);
       ctx.fillText(displayName, textCenterX, textCenterY);
       ctx.restore();
     }
 
     // =========================================================================
-    // 10. SMART FILENAME RECOGNITION FOR ALL 12 ARTWORKS
+    // 11. FILENAME RECOGNITION FOR BATCH ART UPLOAD (.JPG / .PNG)
     // =========================================================================
     function matchFilenameToTemplate(filename) {
       const clean = filename
@@ -1138,7 +1504,9 @@
         .replace(/[\u0300-\u036f]/g, '')
         .replace(/[_-]+/g, ' ');
 
-      // Specific compound checks first so 'duplo diamante' and 'diamante elite' don't collide with 'diamante'
+      if (clean.includes('triplo') && (clean.includes('diamante') || clean.includes('diamente'))) {
+        return TEMPLATES.find(t => t.id === 'triplo-diamante');
+      }
       if (clean.includes('duplo') && (clean.includes('diamante') || clean.includes('diamente'))) {
         return TEMPLATES.find(t => t.id === 'duplo-diamante');
       }
@@ -1148,34 +1516,17 @@
       if (clean.includes('diamante') || clean.includes('diamente')) {
         return TEMPLATES.find(t => t.id === 'diamante');
       }
-      if (clean.includes('bronze')) {
-        return TEMPLATES.find(t => t.id === 'bronze');
-      }
-      if (clean.includes('prata')) {
-        return TEMPLATES.find(t => t.id === 'prata');
-      }
-      if (clean.includes('ouro')) {
-        return TEMPLATES.find(t => t.id === 'ouro');
-      }
-      if (clean.includes('esmeralda')) {
-        return TEMPLATES.find(t => t.id === 'esmeralda');
-      }
-      if (clean.includes('bem vind') || clean.includes('boas vind')) {
-        return TEMPLATES.find(t => t.id === 'seja-bem-vindo');
-      }
-      if (clean.includes('200')) {
-        return TEMPLATES.find(t => t.id === 'vip-200');
-      }
-      if (clean.includes('400')) {
-        return TEMPLATES.find(t => t.id === 'vip-400');
-      }
-      if (clean.includes('500')) {
-        return TEMPLATES.find(t => t.id === 'vp-500');
-      }
+      if (clean.includes('bronze')) return TEMPLATES.find(t => t.id === 'bronze');
+      if (clean.includes('prata')) return TEMPLATES.find(t => t.id === 'prata');
+      if (clean.includes('ouro')) return TEMPLATES.find(t => t.id === 'ouro');
+      if (clean.includes('esmeralda')) return TEMPLATES.find(t => t.id === 'esmeralda');
+      if (clean.includes('bem vind') || clean.includes('boas vind')) return TEMPLATES.find(t => t.id === 'seja-bem-vindo');
+      if (clean.includes('200')) return TEMPLATES.find(t => t.id === 'vip-200');
+      if (clean.includes('400')) return TEMPLATES.find(t => t.id === 'vip-400');
+      if (clean.includes('500')) return TEMPLATES.find(t => t.id === 'vp-500');
       if (clean.includes('licenciado') || clean.includes('atl') || clean.includes('service')) {
         return TEMPLATES.find(t => t.id === 'atl-service');
       }
-
       return null;
     }
 
@@ -1216,32 +1567,28 @@
           try {
             const { img, dataUrl } = await fileToImage(file);
             const sampledBoxColor = sampleInnerBoxColor(img, matchedTpl);
-            state.baseImages[matchedTpl.id] = { img, sampledBoxColor };
+            state.baseImages[matchedTpl.id] = { img, sampledBoxColor, source: 'local' };
             await saveTemplateDataUrl(matchedTpl.id, dataUrl);
             matchedCount++;
             lastMatchedId = matchedTpl.id;
-          } catch (err) {
-            console.error('Erro ao salvar arte:', file.name, err);
-          }
+          } catch (err) {}
         }
       }
 
       if (matchedCount > 0) {
         if (lastMatchedId) state.selectedTemplateId = lastMatchedId;
         updateTemplateUI();
-        showToast(`${matchedCount} arte(s) oficial(is) identificada(s) e salva(s)!`, 'success');
+        showToast(`${matchedCount} arte(s) base carregada(s)!`, 'success');
       } else {
-        showToast('Nenhuma arte correspondeu aos nomes dos 12 modelos.', 'error');
+        showToast('Nenhum arquivo correspondeu aos nomes das graduações.', 'error');
       }
     }
 
-    // Batch Input Listener
     batchArtInput.addEventListener('change', async (e) => {
       await processBatchArtFiles(e.target.files);
       batchArtInput.value = '';
     });
 
-    // Single Template Art Upload
     singleArtInput.addEventListener('change', async (e) => {
       const file = e.target.files?.[0];
       if (!file) return;
@@ -1249,26 +1596,26 @@
         const { img, dataUrl } = await fileToImage(file);
         const tpl = getActiveTemplate();
         const sampledBoxColor = sampleInnerBoxColor(img, tpl);
-        state.baseImages[tpl.id] = { img, sampledBoxColor };
+        state.baseImages[tpl.id] = { img, sampledBoxColor, source: 'local' };
         await saveTemplateDataUrl(tpl.id, dataUrl);
         updateTemplateUI();
-        showToast(`Arte oficial "${tpl.name}" atualizada e salva!`, 'success');
+        showToast(`Arte "${tpl.name}" atualizada!`, 'success');
       } catch (err) {
-        showToast('Erro ao carregar a imagem selecionada.', 'error');
+        showToast('Erro ao carregar a imagem.', 'error');
       }
       singleArtInput.value = '';
     });
 
-    // Remove Single Saved Art
     removeArtBtn.addEventListener('click', async () => {
       const tpl = getActiveTemplate();
       delete state.baseImages[tpl.id];
       await deleteTemplateDataUrl(tpl.id);
+      await autoDiscoverServerTemplates();
       updateTemplateUI();
       showToast(`Arte removida de "${tpl.name}".`, 'info');
     });
 
-    // Full-Page Drag and Drop for Batch Upload
+    // Global Drag & Drop
     let globalDragCounter = 0;
     window.addEventListener('dragenter', (e) => {
       if (e.dataTransfer && Array.from(e.dataTransfer.types).includes('Files')) {
@@ -1285,24 +1632,18 @@
         globalDropOverlay.classList.remove('flex');
       }
     });
-    window.addEventListener('dragover', (e) => {
-      e.preventDefault();
-    });
+    window.addEventListener('dragover', (e) => e.preventDefault());
     window.addEventListener('drop', async (e) => {
       e.preventDefault();
       globalDragCounter = 0;
       globalDropOverlay.classList.add('hidden');
       globalDropOverlay.classList.remove('flex');
 
-      // If dropped directly inside the consultant photo dropzone, treat as consultant photo
       if (photoDropzone.contains(e.target)) {
-        if (e.dataTransfer.files?.[0]) {
-          await handleConsultantPhotoFile(e.dataTransfer.files[0]);
-        }
+        if (e.dataTransfer.files?.[0]) await handleConsultantPhotoFile(e.dataTransfer.files[0]);
         return;
       }
 
-      // Otherwise treat dropped files as batch official base artworks (or single consultant photo if 1 file doesn't match template names)
       const files = Array.from(e.dataTransfer.files || []);
       if (!files.length) return;
 
@@ -1311,17 +1652,15 @@
         await processBatchArtFiles(files);
       } else if (files.length === 1 && files[0].type.startsWith('image/')) {
         await handleConsultantPhotoFile(files[0]);
-      } else {
-        showToast('Renomeie as artes (ex: Diamante.png, Duplo diamante.png) ou solte a foto do consultor na área da foto.', 'info');
       }
     });
 
     // =========================================================================
-    // 11. CONSULTANT PHOTO UPLOAD & INTERACTIVE FRAMING
+    // 12. CONSULTANT PHOTO UPLOAD & TOUCH PINCH / DRAG GESTURES
     // =========================================================================
     async function handleConsultantPhotoFile(file) {
       if (!file || !file.type.startsWith('image/')) {
-        showToast('Selecione um arquivo de imagem válido.', 'error');
+        showToast('Selecione uma imagem válida.', 'error');
         return;
       }
       try {
@@ -1330,11 +1669,18 @@
         state.photoZoom = 1.0;
         state.photoPanX = 0;
         state.photoPanY = 0;
+
+        // Update iOS Photo Card UI
+        photoUploadTitle.textContent = 'Trocar Foto do Consultor';
+        photoUploadSub.textContent = 'Foto carregada! Arraste no banner para ajustar';
+        photoControlsPanel.classList.remove('hidden');
+        resetPhotoBtn.classList.remove('hidden');
+
         syncPhotoSliders();
         renderBanner();
-        showToast('Foto aplicada! Arraste no banner para enquadrar.', 'success');
+        showToast('Foto aplicada com sucesso!', 'success');
       } catch (err) {
-        showToast('Não foi possível abrir a foto.', 'error');
+        showToast('Erro ao abrir a foto.', 'error');
       }
     }
 
@@ -1347,7 +1693,7 @@
     function syncPhotoSliders() {
       const pct = Math.round(state.photoZoom * 100);
       zoomSlider.value = pct;
-      zoomLabel.textContent = `${state.photoZoom.toFixed(2)}x (${pct}%)`;
+      zoomLabel.textContent = `${pct}%`;
       panXSlider.value = Math.round(state.photoPanX);
       panXLabel.textContent = Math.round(state.photoPanX);
       panYSlider.value = Math.round(state.photoPanY);
@@ -1377,6 +1723,11 @@
       renderBanner();
     });
 
+    photoBoostToggle.addEventListener('change', (e) => {
+      state.photoBoost = e.target.checked;
+      renderBanner();
+    });
+
     resetPhotoBtn.addEventListener('click', () => {
       state.photoZoom = 1.0;
       state.photoPanX = 0;
@@ -1396,10 +1747,9 @@
       };
     }
 
-    canvas.addEventListener('pointerdown', (e) => {
+    canvas.addEventListener('mousedown', (e) => {
       if (!state.consultantPhoto) return;
       state.isDraggingCanvas = true;
-      canvas.setPointerCapture(e.pointerId);
       const pos = getCanvasPointerPos(e.clientX, e.clientY);
       state.dragStartX = pos.x;
       state.dragStartY = pos.y;
@@ -1407,22 +1757,69 @@
       state.dragInitialPanY = state.photoPanY;
     });
 
-    canvas.addEventListener('pointermove', (e) => {
+    window.addEventListener('mousemove', (e) => {
       if (!state.isDraggingCanvas) return;
       const pos = getCanvasPointerPos(e.clientX, e.clientY);
-      const dx = pos.x - state.dragStartX;
-      const dy = pos.y - state.dragStartY;
-      state.photoPanX = Math.max(-400, Math.min(400, state.dragInitialPanX + dx));
-      state.photoPanY = Math.max(-400, Math.min(400, state.dragInitialPanY + dy));
+      state.photoPanX = Math.max(-400, Math.min(400, state.dragInitialPanX + (pos.x - state.dragStartX)));
+      state.photoPanY = Math.max(-400, Math.min(400, state.dragInitialPanY + (pos.y - state.dragStartY)));
       syncPhotoSliders();
       renderBanner();
     });
 
-    canvas.addEventListener('pointerup', (e) => {
-      if (state.isDraggingCanvas) {
+    window.addEventListener('mouseup', () => {
+      state.isDraggingCanvas = false;
+    });
+
+    function getTouchDistance(t1, t2) {
+      const dx = t1.clientX - t2.clientX;
+      const dy = t1.clientY - t2.clientY;
+      return Math.hypot(dx, dy);
+    }
+
+    canvas.addEventListener('touchstart', (e) => {
+      if (!state.consultantPhoto) return;
+      if (e.touches.length === 2) {
+        e.preventDefault();
+        state.isPinching = true;
         state.isDraggingCanvas = false;
-        canvas.releasePointerCapture(e.pointerId);
+        state.pinchInitialDist = getTouchDistance(e.touches[0], e.touches[1]);
+        state.pinchInitialZoom = state.photoZoom;
+      } else if (e.touches.length === 1) {
+        e.preventDefault();
+        state.isDraggingCanvas = true;
+        state.isPinching = false;
+        const pos = getCanvasPointerPos(e.touches[0].clientX, e.touches[0].clientY);
+        state.dragStartX = pos.x;
+        state.dragStartY = pos.y;
+        state.dragInitialPanX = state.photoPanX;
+        state.dragInitialPanY = state.photoPanY;
       }
+    }, { passive: false });
+
+    canvas.addEventListener('touchmove', (e) => {
+      if (!state.consultantPhoto) return;
+      if (state.isPinching && e.touches.length === 2) {
+        e.preventDefault();
+        const currentDist = getTouchDistance(e.touches[0], e.touches[1]);
+        if (state.pinchInitialDist > 0) {
+          const ratio = currentDist / state.pinchInitialDist;
+          state.photoZoom = Math.max(0.5, Math.min(3.0, state.pinchInitialZoom * ratio));
+          syncPhotoSliders();
+          renderBanner();
+        }
+      } else if (state.isDraggingCanvas && e.touches.length === 1) {
+        e.preventDefault();
+        const pos = getCanvasPointerPos(e.touches[0].clientX, e.touches[0].clientY);
+        state.photoPanX = Math.max(-400, Math.min(400, state.dragInitialPanX + (pos.x - state.dragStartX)));
+        state.photoPanY = Math.max(-400, Math.min(400, state.dragInitialPanY + (pos.y - state.dragStartY)));
+        syncPhotoSliders();
+        renderBanner();
+      }
+    }, { passive: false });
+
+    canvas.addEventListener('touchend', (e) => {
+      if (e.touches.length < 2) state.isPinching = false;
+      if (e.touches.length === 0) state.isDraggingCanvas = false;
     });
 
     canvas.addEventListener('wheel', (e) => {
@@ -1435,7 +1832,7 @@
     }, { passive: false });
 
     // =========================================================================
-    // 12. NAME & COORDINATE CALIBRATION LISTENERS
+    // 13. NAME & FINE-TUNING LISTENERS
     // =========================================================================
     nameInput.addEventListener('input', (e) => {
       state.consultantName = e.target.value;
@@ -1467,7 +1864,7 @@
         nameBox: {
           y: parseFloat(calNameBoxY.value) || tpl.nameBox.y,
           textY: parseFloat(calNameTextY.value) || tpl.nameBox.textY,
-          maxFontSize: parseInt(calNameSize.value, 10) || tpl.nameBox.maxFontSize
+          fontSize: parseFloat(calNameSize.value) || tpl.nameBox.fontSize
         }
       };
       renderBanner();
@@ -1482,11 +1879,11 @@
       delete state.customCalibrations[tpl.id];
       syncCalibrationInputs();
       renderBanner();
-      showToast('Coordenadas restauradas para o padrão.', 'info');
+      showToast('Posição restaurada para o padrão.', 'info');
     });
 
     // =========================================================================
-    // 13. EXPORT: COPY TO CLIPBOARD (WHATSAPP) & DOWNLOAD HD PNG
+    // 14. EXPORT: MOBILE SHARE SHEET / CLIPBOARD / DOWNLOAD HD PNG
     // =========================================================================
     function buildExportFilename() {
       const tpl = getActiveTemplate();
@@ -1500,30 +1897,54 @@
       return `Banner_${tpl.fileTitle || tpl.id}_${formattedName || 'Consultor'}.png`;
     }
 
-    copyBtn.addEventListener('click', () => {
+    shareBtn.addEventListener('click', () => {
       renderBanner();
+      const filename = buildExportFilename();
       canvas.toBlob(async (blob) => {
         if (!blob) {
           showToast('Erro ao preparar a imagem.', 'error');
           return;
         }
+
+        const file = new File([blob], filename, { type: 'image/png' });
+        if (navigator.canShare && navigator.canShare({ files: [file] })) {
+          try {
+            await navigator.share({
+              files: [file],
+              title: 'Banner de Reconhecimento Atlântica Natural'
+            });
+            showToast('Banner compartilhado!', 'success');
+            return;
+          } catch (err) {
+            if (err.name === 'AbortError') return;
+          }
+        }
+
         try {
           if (navigator.clipboard && window.ClipboardItem) {
             await navigator.clipboard.write([
               new ClipboardItem({ 'image/png': blob })
             ]);
-            showToast('Banner copiado! Cole no WhatsApp Web com Ctrl+V.', 'success');
-          } else {
-            showToast('Seu navegador bloqueou a cópia direta. Use "Baixar Banner HD".', 'info');
+            showToast('Banner copiado! Cole no WhatsApp com Ctrl+V.', 'success');
+            return;
           }
-        } catch (err) {
-          showToast('Não foi possível copiar para a área de transferência. Use "Baixar Banner HD".', 'error');
-        }
+        } catch (err) {}
+
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement('a');
+        link.href = url;
+        link.download = filename;
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+        showToast('Banner baixado para envio!', 'success');
       }, 'image/png', 1.0);
     });
 
     downloadBtn.addEventListener('click', () => {
       renderBanner();
+      const filename = buildExportFilename();
       canvas.toBlob((blob) => {
         if (!blob) {
           showToast('Erro ao gerar o arquivo PNG.', 'error');
@@ -1532,12 +1953,12 @@
         const url = URL.createObjectURL(blob);
         const link = document.createElement('a');
         link.href = url;
-        link.download = buildExportFilename();
+        link.download = filename;
         document.body.appendChild(link);
         link.click();
         document.body.removeChild(link);
         setTimeout(() => URL.revokeObjectURL(url), 1000);
-        showToast(`Download iniciado: ${link.download}`, 'success');
+        showToast(`Banner salvo: ${filename}`, 'success');
       }, 'image/png', 1.0);
     });
 
@@ -1549,19 +1970,30 @@
       state.photoZoom = 1.0;
       state.photoPanX = 0;
       state.photoPanY = 0;
+
+      photoUploadTitle.textContent = 'Escolher Foto da Galeria';
+      photoUploadSub.textContent = 'Toque para selecionar ou tire uma foto na hora';
+      photoControlsPanel.classList.add('hidden');
+      resetPhotoBtn.classList.add('hidden');
+
       syncPhotoSliders();
       renderBanner();
       nameInput.focus();
-      showToast('Campos limpos para o próximo atendimento!', 'info');
+      showToast('Campos limpos para o próximo consultor!', 'info');
     });
 
     // =========================================================================
-    // 14. INITIALIZATION
+    // 15. INITIALIZATION
     // =========================================================================
     async function initApp() {
-      buildTemplateSelector();
+      updateTemplateUI();
+
       try {
         await document.fonts.ready;
+        renderBanner();
+      } catch (e) {}
+
+      try {
         const savedMap = await loadAllSavedTemplates();
         for (const [id, dataUrl] of Object.entries(savedMap)) {
           const tpl = TEMPLATES.find(t => t.id === id);
@@ -1569,15 +2001,13 @@
             try {
               const img = await dataUrlToImage(dataUrl);
               const sampledBoxColor = sampleInnerBoxColor(img, tpl);
-              state.baseImages[id] = { img, sampledBoxColor };
-            } catch (e) {
-              console.warn('Falha ao restaurar imagem salva:', id);
-            }
+              state.baseImages[id] = { img, sampledBoxColor, source: 'local' };
+            } catch (e) {}
           }
         }
-      } catch (err) {
-        console.warn('IndexedDB indisponível:', err);
-      }
+      } catch (err) {}
+
+      await autoDiscoverServerTemplates();
       updateTemplateUI();
     }
 
